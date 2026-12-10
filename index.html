@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bear Care Club</title>
+<meta name="description" content="ᶜ⁰ᶻʸ ᶠᴵᵘᶠᶠʸ ᴸ⁰ᵛ³ — Bear Care Club">
+<meta property="og:title" content="Bear Care Club">
+<meta property="og:description" content="cozy fluffy Lov3">
+<meta property="og:url" content="https://bear-care-club.github.io/fluffy-time/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#b4e2fb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --u:3px;                                   /* 도트 1칸의 크기 */
+    --ink:#1d3f9e; --blue:#2f6fe8;
+    --dot:"Galmuri11","DotGothic16","Dotum","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  /* 페이지 배경 없음 : 시스템창만 화면 가운데에 */
+  html{background:transparent}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;font-family:var(--dot);color:var(--ink);background:transparent;
+    padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+
+  /* 도트 스프라이트 공통 */
+  .sp{display:block;position:relative;flex:none;width:calc(var(--u)*var(--k,1)*var(--w));height:calc(var(--u)*var(--k,1)*var(--h));pointer-events:none}
+  .sp svg{display:block;width:100%;height:100%;overflow:visible}
+  /* 이탤릭 느낌의 그라데이션 선 하트 */
+  .lh{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2.5px rgba(130,195,255,.95)) drop-shadow(0 0 7px rgba(190,225,255,.7))}
+  .lh.Y{filter:drop-shadow(0 0 2.5px rgba(255,205,70,.9)) drop-shadow(0 0 7px rgba(255,238,160,.7))}
+  .lh.P{filter:drop-shadow(0 0 2.5px rgba(255,140,190,.8))}
+  .lh .ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:var(--sw,2.2px);vector-effect:non-scaling-stroke}
+  .lh .hi{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:1px;vector-effect:non-scaling-stroke;opacity:.95}
+  .lh .sg{fill:#fff;transform-box:fill-box;transform-origin:center;opacity:0;animation:glint 2.8s ease-in-out infinite var(--gd,0s)}
+  @keyframes glint{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}72%{opacity:1;transform:scale(1.5) rotate(45deg)}85%{opacity:.5;transform:scale(.9) rotate(70deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  @keyframes floaty{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+
+  /* ═══ 화면에 맞춰 통째로 축소/확대 (잘리지 않음) ═══ */
+  #wrap{position:relative;flex:none;visibility:hidden}
+  #wrap.ready{visibility:visible}
+  #stage{position:absolute;left:0;top:0;transform-origin:0 0;width:1100px;
+    display:grid;grid-template-columns:344px minmax(0,1fr);align-items:start;padding-top:150px}
+
+  /* ═══ 시스템창 공통 : 연하늘색 75% 반투명 · 얇은 하늘색 테두리 · 둥근 모서리 ═══ */
+  .win{position:relative;border:2px solid #7fd0fa;border-radius:20px;overflow:hidden;
+    background:linear-gradient(165deg,rgba(212,240,255,.78) 0%,rgba(234,247,255,.76) 52%,rgba(255,246,200,.76) 100%);
+    box-shadow:0 0 0 3px rgba(255,255,255,.6),0 10px 26px rgba(70,150,225,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+  .win>*{position:relative}
+  .tb{height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 0 12px;
+    background:linear-gradient(rgba(206,238,255,.95),rgba(180,226,251,.9));border-bottom:1.5px solid rgba(127,208,250,.7)}
+  .tb .ti{--u:1.25px;flex:none}
+  .tb .dots{display:flex;gap:6px;align-items:center}
+  .tb .dots i{display:block;width:11px;height:11px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#d9f1ff 0 18%,#6fc0fb 45%,#3f9bf0 100%);box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+
+  /* ═══ 왼쪽 시스템창 : 곰입장 / 동물 입장 (같은 크기) ═══ */
+  .lw{margin-right:-4px;z-index:2}
+  .pn{position:relative;height:190px;padding:12px 18px 12px;display:flex;flex-direction:column;gap:8px}
+  .pn+.pn{border-top:1.5px solid rgba(127,208,250,.75);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85)}
+  .pn h2{margin:0;display:flex;align-items:center;gap:8px;height:30px;font-size:19px;font-weight:700;color:var(--blue);letter-spacing:.02em;text-shadow:0 1px 0 #fff}
+  .pn h2 .sp{--u:1.9px}
+  .rw{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px 10px}
+  .rw label{font-size:14px;white-space:nowrap;color:var(--blue);text-shadow:0 1px 0 #fff}
+  .in{width:100%;min-width:0;height:36px;border:2px solid #8fd0fb;border-radius:10px;background:rgba(255,255,255,.92);color:#1a3b9c;padding:0 9px;font:inherit;font-size:16px;outline:none;
+    box-shadow:inset 0 2px 0 rgba(120,160,230,.25)}
+  .in:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,214,70,.55)}
+  .ft{margin-top:auto;display:flex;align-items:flex-end;gap:10px;height:38px}
+  .btn{position:relative;cursor:pointer;border:2px solid #e8a400;border-radius:999px;font:inherit;font-weight:700;color:#2a45b0;
+    background:linear-gradient(#fff9b0 0%,#ffe45c 45%,#ffc928 100%);box-shadow:0 3px 0 #d28e00,0 5px 9px rgba(180,120,0,.25),inset 0 2px 0 rgba(255,255,255,.9);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 16px;font-size:15px;transition:transform .12s;flex:none}
+  .btn:hover{transform:translateY(-1px) scale(1.04)}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d28e00}
+  .btn .sp{--u:2.1px;--sw:1.9px}
+  .btn.lv{margin-left:auto;padding:0 20px}
+  .btn.lv .t{display:inline-block;font-style:italic;transform:skewX(-12deg);letter-spacing:.04em}
+  .btn.go{margin-left:auto}
+  .btn.pic{height:38px;padding:0 16px;gap:8px}
+  .btn.pic .sp{--u:1.9px}
+  .btn.pic .sp[data-sp=yheart]{--u:2.3px}
+  /* 하트 선 + 지나가는 반짝이 */
+  .hline{position:relative;flex:1;min-width:0;height:36px}
+  .hline svg.w{position:absolute;left:0;top:0;width:calc(100% - 38px);height:100%;overflow:visible}
+  .hline .hh{position:absolute;right:0;top:50%;width:40px;height:34px;margin-top:-17px;animation:pulse 1.9s ease-in-out infinite}
+  .hline .hh .sp{width:100%;height:100%}
+
+  /* ═══ 중앙 시스템창 (아이콘) ═══ */
+  .cw{min-height:520px;z-index:1}
+  .views{position:relative;padding:112px 44px 36px}
+  .view{display:none}
+  .view.on{display:block;animation:vin .25s ease both}
+  @keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .icons{display:grid;grid-template-columns:1fr 1fr;gap:56px 24px}
+  .ni{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--blue);font-weight:700;font-size:24px;outline:none;cursor:pointer;position:relative;justify-self:start}
+  .ni .ic{--u:2.9px}
+  .ni:hover .ic,.ni:focus-visible .ic{animation:wig .5s steps(5)}
+  .ni:active .ic{transform:scale(.9)}
+  .ni .tx{display:inline-flex;align-items:center;gap:8px;text-shadow:0 1px 0 #fff,0 0 6px rgba(255,255,255,.9)}
+  .ni .tx .sp{--u:2.4px;--sw:1.9px;transition:transform .2s}
+  .ni:hover .tx .sp{transform:scale(1.5)}
+  .ni:focus-visible{outline:2px dashed var(--blue);outline-offset:6px;border-radius:8px}
+  @keyframes wig{25%{transform:translateY(-6px) rotate(-6deg)}75%{transform:translateY(3px) rotate(5deg)}}
+  .vh{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:22px;font-weight:700;color:var(--blue);text-shadow:0 1px 0 #fff}
+  .vh .ic{--u:1.3px}
+  .vh .ni{font-size:16px;margin-left:auto}
+  .vh .ni .tx .sp{--u:1.9px}
+  .slot{min-height:280px}                       /* ← 각 페이지에 넣을 내용 자리 (비워둠) */
+
+  /* ═══ 위에 걸친 곰 + 구름 (둥실 / 반짝) ═══ */
+  .banner{position:absolute;left:410px;top:0;display:flex;align-items:flex-end;z-index:6;pointer-events:none}
+  .bearw{position:relative;flex:none;width:200px;z-index:2;animation:floaty 4.2s ease-in-out infinite}
+  .bearw .cl{position:absolute;left:-20%;bottom:-23%;width:140%;z-index:-1}
+  .bearw .cl .sp{width:100%;height:auto;aspect-ratio:108/48}
+  .bearw .bs{width:100%;aspect-ratio:68/69}
+  .bearw .bs .sp{width:100%;height:100%}
+  .bub{position:relative;flex:none;width:432px;margin-left:-16px;margin-bottom:4px;aspect-ratio:164/78;container-type:inline-size}
+  .bub>.sp[data-sp]{position:absolute;inset:0;width:100%;height:100%}
+  .bubt{position:absolute;left:0;right:0;top:25%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}
+  .ttl{position:relative;white-space:nowrap;font-size:13cqw;line-height:1.08;letter-spacing:0}
+  .ttl span{display:block}
+  .ttl .o{color:#1b4fb8;-webkit-text-stroke:.16em #1b4fb8;text-shadow:0 .06em 0 #0f3290,0 0 .1em rgba(255,255,255,.5)}
+  .ttl .f{position:absolute;left:0;top:0;
+    background:
+      linear-gradient(105deg,transparent 0,rgba(255,255,255,0) 22%,#fff 47%,#fffbd0 53%,rgba(255,255,255,0) 78%,transparent 100%) -150% 0/55% 100% no-repeat,
+      linear-gradient(90deg,#8fd0ff 0%,#ffffff 38%,#fff3a0 66%,#ffd42a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 4.2s ease-in-out infinite}
+  @keyframes shine{0%{background-position:-150% 0,0 0}38%,100%{background-position:260% 0,0 0}}
+  .cozy{display:flex;align-items:center;justify-content:center;gap:2.4cqw;width:100%}
+  .cozy>svg{display:block;width:58cqw;height:auto;overflow:visible}
+  .cozy .sp{--u:1px;--sw:2px;width:5.4cqw;height:auto;aspect-ratio:7/6;animation:pulse 1.6s ease-in-out infinite}
+  .cozy .sp:last-child{animation-delay:-.8s}
+  /* 구름 반짝임 */
+  .tw{position:absolute;opacity:0;transform:scale(.2);animation:tw var(--d,2.4s) ease-in-out infinite var(--dl,0s);filter:drop-shadow(0 0 4px rgba(255,255,255,.95));pointer-events:none;z-index:3}
+  @keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
+
+  #burst{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  #burst .bp{position:absolute;animation:up var(--t) steps(10) forwards;filter:drop-shadow(0 0 5px #cfe8ff)}
+  @keyframes up{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),-240px) scale(1.1);opacity:0}}
+
+  /* ═══ 모바일(세로) : 위에서 아래로 쌓기 ═══ */
+  @media (max-width:760px),(max-aspect-ratio:1/1){
+    #stage{width:400px;grid-template-columns:1fr;padding-top:146px}
+    .lw{margin-right:0}
+    .cw{min-height:0;margin-top:18px}
+    .views{padding:22px 16px 26px}
+    .icons{gap:30px 4px}
+    .ni{font-size:17px;gap:8px;white-space:nowrap}
+    .ni .ic{--u:2.05px}
+    .ni .tx{gap:5px}
+    .ni .tx .sp{--u:1.7px}
+    .slot{min-height:200px}
+    .banner{left:22px}
+    .bearw{width:122px}
+    .bearw .cl{bottom:-22%;left:-18%;width:136%}
+    .bub{width:252px;margin-left:-8px;margin-bottom:2px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lh-B" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#3f7dff"/><stop offset=".86" stop-color="#5b8cff" stop-opacity=".7"/><stop offset="1" stop-color="#9cb8ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lh-V" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#86c8ff"/><stop offset=".45" stop-color="#5a78ff"/><stop offset=".86" stop-color="#a77cff" stop-opacity=".75"/><stop offset="1" stop-color="#d9a6ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lh-Y" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffe44a"/><stop offset=".5" stop-color="#ffb800"/><stop offset=".86" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lh-P" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ffe0ee"/><stop offset=".45" stop-color="#ff86b8"/><stop offset="1" stop-color="#ffb0d0" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<div id="burst"></div>
+
+<div id="wrap">
+<div id="stage">
+
+  <!-- ═════ 위에 걸친 하트 곰 + 구름 말풍선 (둥실 / 반짝) ═════ -->
+  <div class="banner" aria-hidden="false">
+    <div class="bearw">
+      <div class="cl"><div class="sp" data-sp="cloudC" style="--k:1"></div></div>
+      <div class="bs"><div class="sp" data-sp="bearheart"></div></div>
+    </div>
+    <div class="bub" id="bub">
+      <div class="sp" data-sp="bubble"></div>
+      <div class="bubt">
+        <div class="ttl" id="ttl"><span class="o" id="ttlO">𝓑𝓮𝓪𝓻 𝓒𝓪𝓻𝓮 𝓒𝓵𝓾𝓫</span><span class="f" id="ttlF">𝓑𝓮𝓪𝓻 𝓒𝓪𝓻𝓮 𝓒𝓵𝓾𝓫</span></div>
+        <div class="cozy" role="img" aria-label="ᶜ⁰ᶻʸ ᶠᴵᵘᶠᶠʸ ᴸ⁰ᵛ³">
+          <div class="sp" data-bmp="H7" data-pal="B"></div>
+          <svg id="cozySvg" aria-hidden="true"></svg>
+          <div class="sp" data-bmp="H7" data-pal="B"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════ 왼쪽 시스템창 : 곰입장 / 동물 입장 (동일 크기) ═════ -->
+  <section class="win lw" aria-label="입장">
+    <div class="tb"><span class="sp ti" data-sp="paw" aria-label="🐾" role="img"></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+
+    <form class="pn" id="bearForm" autocomplete="off" onsubmit="return false">
+      <h2><span class="sp" data-sp="bear"></span>곰입장</h2>
+      <div class="rw">
+        <label for="uid">회원ID</label>
+        <input class="in" id="uid" name="uid" type="text" autocomplete="off" spellcheck="false">
+        <label for="upw">비밀번호</label>
+        <input class="in" id="upw" name="upw" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="ft">
+        <div class="hline" id="hline" aria-hidden="true"></div>
+        <button class="btn go pic" id="login" type="button" aria-label="로그인" title="💛🐿️"><span class="sp" data-sp="yheart"></span><span class="sp" data-sp="squirrel"></span></button>
+      </div>
+    </form>
+
+    <form class="pn" id="animalForm" autocomplete="off" onsubmit="return false">
+      <h2><span class="sp" data-sp="squirrel"></span>동물 입장</h2>
+      <div class="rw">
+        <label for="nick">대화명</label>
+        <input class="in" id="nick" name="nick" type="text" autocomplete="off" maxlength="20">
+      </div>
+      <div class="ft">
+        <button class="btn lv" id="lovers" type="button"><span class="t">L0v3rs</span></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ═════ 중앙 시스템창 : 도트 아이콘 (하이퍼링크) ═════ -->
+  <section class="win cw" aria-label="메뉴">
+    <div class="tb"><span class="sp ti" data-sp="notes" aria-label="🎶" role="img"></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="views">
+
+      <div class="view on" id="v-main" data-view="main">
+        <nav class="icons" aria-label="메뉴">
+          <a class="ni" data-key="main"      href="#main"><span class="sp ic" data-sp="cd"></span><span class="tx">main<span class="sp" data-bmp="H7" data-pal="B"></span></span></a>
+          <a class="ni" data-key="pair"      href="#pair"><span class="sp ic" data-sp="radio"></span><span class="tx">Pair<span class="sp" data-bmp="H7" data-pal="B"></span></span></a>
+          <a class="ni" data-key="ng"        href="#ng"><span class="sp ic" data-sp="speaker"></span><span class="tx">NG<span class="sp" data-bmp="H7" data-pal="B"></span></span></a>
+          <a class="ni" data-key="guestbook" href="#guestbook"><span class="sp ic" data-sp="mic"></span><span class="tx">방명록<span class="sp" data-bmp="H7" data-pal="B"></span></span></a>
+        </nav>
+      </div>
+
+      <!-- Pair (곰입장 로그인 후 이동) : 아래 .slot 안에 페어 설명 내용을 넣으세요 -->
+      <div class="view" id="v-pair" data-view="pair">
+        <div class="vh"><span class="sp ic" data-sp="radio"></span>Pair<a class="ni back" data-key="main" href="#main"><span class="tx">main<span class="sp" data-bmp="H7" data-pal="B"></span></span></a></div>
+        <div class="slot" data-slot="pair"></div>
+      </div>
+
+      <div class="view" id="v-ng" data-view="ng">
+        <div class="vh"><span class="sp ic" data-sp="speaker"></span>NG<a class="ni back" data-key="main" href="#main"><span class="tx">main<span class="sp" data-bmp="H7" data-pal="B"></span></span></a></div>
+        <div class="slot" data-slot="ng"></div>
+      </div>
+
+      <!-- 방명록 (동물 입장 로그인 후 이동) -->
+      <div class="view" id="v-guestbook" data-view="guestbook">
+        <div class="vh"><span class="sp ic" data-sp="mic"></span>방명록<a class="ni back" data-key="main" href="#main"><span class="tx">main<span class="sp" data-bmp="H7" data-pal="B"></span></span></a></div>
+        <div class="slot" data-slot="guestbook"></div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+/* ▼▼ 이동 설정 (여기만 바꾸면 됩니다) ▼▼
+   값이 ""  이면 이 창 안에서 페이지 전환(새로고침·새 창 없음)
+   값이 "https://..." 이면 그 주소로 이동 (같은 창) */
+const LINKS = {
+  main:      "",     // 💿 main
+  pair:      "",     // 📻 Pair
+  ng:        "",     // 🔇 NG
+  guestbook: ""      // 🎙 방명록
+};
+const AFTER_LOGIN = {
+  bear:   "pair",        // 곰입장 로그인  → 페어 설명 페이지
+  animal: "guestbook"    // 동물입장(L0v3rs) → 방명록
+};
+const FILL = { uid:"Ivan", upw:"Ch**nD*n" };   // 곰입장 : 입력 시도 시 자동으로 채워짐
+/* ▲▲ ---------------------------- ▲▲ */
+
+const SP = {"cloudC":{"w":108,"h":48,"pal":{"O":"#8ccbf4","o":"#b6e0fa","H":"#f7fcff","w":"#ffffff","p":"#f1f9ff","q":"#e0f1fd","r":"#cde8fb","s":"#b8dcf7","t":"#9fd0f3"},"rows":[".108",".47H10.18H10.23",".45H2O10H2.15H1O10H1.22",".34H6.4H1O2w10O2H1.13H1O1w10O1H1.21",".32H2O6H2.1H1O1w14O1H1.2H6.3H1O1w12O1H1.20",".30H2O2w6O2H2O1w14O1H3O6H3O1w14O1H7.13",".29H1O2w10O2w16O3w6O2H1O1w14O1H1O6H2.11",".28H1O1w41O1w16O1w6O2H2.9",".28H1O1w67O2H1.8",".20H6.1H1O1w70O1H1.7",".18H2O6H2O1w70O1H1.7",".16H2O2w6O2w72O1H1.6",".15H1O2w82O1H1.6",".14H1O1w85O1H1.5",".14H1O1w85O1H2.4",".13H1O1w87O2H2.2",".13H1O1w89O2H1.1",".12H1O1w91O1H1.1",".12H1O1w91O1H1.1",".8H5O1w91O1H1.1",".6H2O5w92O1H1.1",".5H1O2w97O1H1.1",".4H1O1w99O1H1.1",".3H1O1w100O1H1.1",".3H1O1w100O1H1.1",".2H1O1w1p1w99O1H1.1",".2H1O1q1p2w97p1O1H1.1",".2H1O1q2w1p1w95p1w1O1H1.1",".2H1O1r1q2p3w6p2w83p3q1O1H1.1",".2H1O1r2p1q1w1p1w1p1w1p1w1p1w1p1w15p1w45p1w15p1w1p1w1p1w1p1w1q1p1O1H1.1",".2H1O1o1r2p1q1p7q1p2w14p2w12p3w14p2w12p2w14p8q1p1r1O1H1.1",".3H1O1o1q1r1p1q1p1q1p1q1p1q1p1q1p2w13q1w1p1w11p3w15p1w11p1w1q1w13p2q1p1q1p1q1p1q1p1r1q1O1H1.1",".3H1O1o1s1q1r1q2p1q3p1r1q2p2w10p2q2p3w6p4q2p1w12p1q2p3w6p3q1p3w10p2q1p1q3p1q2r1q1s1O1H1.1",".4H1O1o1s1q1r1q1r1q1r1q1r1q1r1q2w1p1w7p1w1p2r1p1q1w1p1w1p1w1p1w1p1w1p2q3w1p1w11p2q1p2w1p1w1p1w1p1w1p1w1q1p1r1p2w1p1w7p1w1q2r1q1r1q1r1q1r1q1s1o1O1H1.1",".5H1O1o1s1r2q1r1q1r1q1s1r2p1q1p11q2r1p1q1p7q1p1q2r1q2p3w6p4r1q2p1q1p7q1p1r1q2p11q1p1r1q1r1q1r1q1r2s1o1O1H1.2",".5H1O1o1r1s1r1s1r1s1r1s1r1s1r2p1q1p2w1p1w1p1w1q1p1q2s1q1r1p1q1p1q1p1q1p1q1p1q2r3p1q1w1p1w1p1w1p1w1p1w1p2q2r1q2p1q1p1q1p1q1p1q1p1r1q1s1q2p1q1w1p1w1p1w1p2q1p1r2s1r1s1r1s1r1s1r1o1O1H1.2",".6H1O1o2s1r1s3r1o2s1q1r1q2p1q3p1q4r1s2q1r1q2p1q3p1r1q1r2s2r1p1q2p6q4s2r1q1r1q2p1q4r1q1s1r2q2p1q3p1q3p1r1q1s1r1s3r1s1o2O1H1.3",".7H1O2o6O2o1s1q1r1q2p1q1p1q1p1r1q1r2o1r1s1q1r1q1r1q1r1q1r1q1r2s1o1s1q1r1p1q1p1q1p1q1p1q1p1q2r2s1r2q1r1q1r1q1r1q1r1q1s1r1o1r2q1r1p1q1p1q1p1q2r1q1s1o7O2H1.4",".8H2O6H2O1o1s1q1r1q1r1q1r1q1r1q1r2o1O1o1r1s1r2q1r1q1r1q1s1r1s1o1O1o1s1q1r1q2p1q1p1q1p1r1q1r2o2s1r1s1q1r1q1r1q1r2s1r1o1O1o1r2q1r1q1r1q1r1q1r1q1s1o1O7H2.5",".10H6.2H1O1o1s1r2q1r1q1r1q1s1r1o1O1H1O1o1r1s1r1s1r1s1r1s1r1s1o1O1H1O1o1s1q1r1q1r1q1r1q1r1q1r2o1O2o1s1r1s1r1s1r1s1r1s1r1o1O1H1O1o1r1s1q1r1q1r1q1r2s1o1O1H7.7",".18H1O1o1s2r1s3r1s3o1O1H2O1o2s1r1s3r1o2O1H1.1H1O1o1s2r1q1r1q1r1q1s2o1O1H2O1o2s2r1s3o2O1H2O1o1s1r1s3r1s3r1o1O1H1.13",".19H1O1o2s1r1s1r1s1r1o2O1H1.2H1O2o6O2H1.2H1O1o1r1s1r1s1r1s1r1s1r1s1o1O1H1.1H1O2o6O2H1.2H1O1o2r1s1r1s1r1s1o2O1H1.14",".20H1O2o6O2H1.4H2O6H2.4H1O1o2s1r1s1r1s1r1o2O1H1.3H2O6H2.4H1O2o6O2H1.15",".21H2O6H2.7H6.7H1O2o6O2H1.6H6.7H2O6H2.16",".23H6.23H2O6H2.22H6.18",".54H6.48",".108",".108"]},"bearheart":{"w":68,"h":69,"pal":{"a":"#fdfbf6","b":"#fdebcb","c":"#fde7c0","d":"#fde6c0","e":"#fde6bf","f":"#fee6be","g":"#fde6be","h":"#fde6bd","i":"#fde5be","j":"#fde5bd","k":"#fde4be","l":"#fde4bb","m":"#fde0b7","n":"#fbf4e7","o":"#fbe6c2","p":"#fbe1b9","q":"#fbd9b0","r":"#f2e8d8","s":"#f6d8b3","t":"#b2e7fb","u":"#8ddcfc","v":"#f5cfa6","w":"#f1c5a0","x":"#f2bba2","y":"#edb08f","z":"#babbb6","A":"#7bcafb","B":"#6bc5fc","C":"#68befc","D":"#5db7f9","E":"#d5976f","F":"#b9886e","G":"#ae6f50","H":"#a1593d","I":"#4f94dd","J":"#7b6167","K":"#8f4a33","L":"#7d4535","M":"#713020","~":"#f7b3c6"},"rows":[".68",".68",".68",".68",".68",".68",".38H1K4.25",".36H3y3w1G1L1K1.22",".36G1w1v1m1l1g1o1v1y1E1L1.21",".35G1y1p1l1h1c1o2c1m1v1E1G1.20",".27K6H2G1v1m1l1g1o2q1c1m2y1G1H1.19",".24K2H1F1E2y3F1G1E1y1q1l1c1s1y3m2q1F1H1.19",".22H2F1E2v1m1l2h1c1q2v2m1j1s1y1E3w1l1m1v1G1L1.18",".20K1H1F1E1h2g2j1h1j1l3p1l2j2d1v1y1E2y1c1h1q1G1L1.18",".18L1K1E1y1o1b2h2m1l1j2l5j1h1j3p1v1y2b1g1w1G1L1.18",".11H3.3K1G1y1k1b1h3j1h1m1p1l3j1l1j8e1s1p1g1m1y1H1L1.18",".10H3G1H1L1K1H1w1b2d1b2c1f1l1p1m2l1j6g2f1i2e1d1i1q1y1F1K1.19",".8G1H1F1w3y1G1H1y1p1l1j1c1n1b1c1e1j1l1p1m2l1h2j2g5i2g1i1m1E1K1.20",".7L1F1w1s1l1p1k1p1s1w1p1l2j1i1o1d1c1e1i1k2p1m1k1h2j1h1g3f1g1h1j3h1w1G1K1.19",".6H1F1w1o1c1l1p1l1i1c2e1j4h2g2i2j1i1k1i1h1j1g6j3l1j1c1p1w1F1K1.18",".6K1y1p1g1h1l2p1l1g1d1c1i2j2h1g3f1g1i4j2i1g3e1i1j4g1c1o1k1E1L1.18",".6H1y1l1j1e1l1v2m1l1c2e2g1i1g5e1f1g2i2g1i1g4e1g1i1j1g1e1c2o1y1L1.18",".5K1E1m1p1l1c1y1E2y1j1g1f1g2e3g1e1g2e4g2e1i1g3e5c2d1e1h1v1E1L1.17",".5K1E1m3y1E1y2v1g1h2g1c2e1c2e1c1e7i2g2i1e1c2o1b1o1c1g1j1l1v1E1K1.17",".5L1E1m2p1y3w1o1g1h2g1c4g1c2e1d1e1d1e4i2h1g1d1o1x1J1G1o2i1l2v1y1K1.17",".5L1E1m1l1h1y3w1c1g1h3g2c5d5i4j2e1o1v1L1z1M1L1o2e1i1l1q1y1K1.16",".5L1F1w1e1c1l1y2w1o1c1f2h2g2c2d1c3d2e1i2j1p1l2k1p1y1M1J1M2o2d1k1j1p1v1H1.16",".6H1E1k1e1f1s1m1p1c1f2g1h2g2c6d1e2k1m2q2m2k1w1M4o1k1s3q1w1y1L1.15",".6K1E1w1l5h3g2h1g1f1e1c2o2d3k1m1v1p1b1r2n1a1o1E1L2y1s3x2v2y1L1.15",".7H1E1w1q3l1h3f2h2g1e1d1p1E1y1s1o1d1q2b1r1J1L2r1a2n1b1o1s1x5s1v1y1K1.15",".8H2y3v1l1h1g6e1k1F1J1M1G1s1o1k1n1a1J1M2J1r1a4o1s1x3s2o1v1y1K1.15",".9H4E1p1j1g2e1c1e1d1c1s1M1F1L1M1w1k1n1a2z1G1M1F1n1F1n1a2n1p1m1s2m1k1l1w1E1K1.15",".11L1K1y1m1p1j1g1e1c3o1s1M4w1r1a2z1n1r1K1H2F1n1a3o1d2o2g1v1y1L1K1.15",".12L1y1q1m1k1e1c3d2p1F1M2G1o1n1a2F2G1F1s1y1r1a4b4o1q1y1G1K1.2K2.12",".12L1y1v1l1i1e1c3k2~3E1s1n1a3n1E1F1s1a6n1p1o1r1A1D1I2J1F1G2F2H1K1.10",".12K1y1w1p1o1e1i2f1k1~5b1a5t4a4r1q1v1z1I2D2I3F1s1o1p1y1G2.9",".12K1F1y1s1d1i1k3~7n1a2t1u1I5D1t1r1k1v1I2A1t4A1D1I1z1s1q1l1v1G1K1.8",".13K1y1s1i1l3m1s1~5o1b1n1t1I2C1A4D1I1z1v1z1I1A1t1a1t3a1A1D1I1F1m1h1o1E1K1.8",".13K1E1w1q2m2k1s2~3k1o1b1r1I1D1t1a2u1A3C1I3C1t1a1A2t1a2u1D1I1z1p1o1b1s1E1K1.7",".13H1G1y1w2q1p1l1k1s2m1p1l1d1o1I1D1t1a2t1A4C1D1I1D1t1u1A1B1C1A1t1a1u1B1D1I1r1b2o1y1L1.7",".14K1y2w2q1d1o1d1i1k1l2p1A1I1A1t1a1t1u1A1B1C2D3A3B1C3A1u3A1I2b2q1E1M1.7",".15H1G1w4s1d1i1d1l1m1s1I2A1t2u1A1B1C14A1a1t1B1I1D1b1d1v1E1M1.7",".16H2F1w2y3w1E1F2J3I1A1B2A1C14B1t2C1I1z1o1p1y1G1.8",".17G1K1H2F1w1v1y1G3y3F1J1D2A1C13B1A1u2D1I1J1E1y1F1K1.8",".19K1F1y1q1m1y1v1s2o1k1m1E1G1I1D2C11B3A2t1D1I2E1H1K1.9",".19E1w1q2m1p1k1l1g1h1l1m2v1J1I1D1B6C1B6A1t1A2D1I2H1K1.10",".18L1y1v1m4l2e1l2p1m1q1E1I1D1B10A6B1D2I1.12",".18L1w1v1l1p1m4l4j1m1y1H1D1A14u1A1D2I1J1K2.10",".18L1y1v1q1p1m1q3m1l1k1g1e1k1y1H1I1A13u2A1D1I1J1G3H1.9",".17G1K1G1w2E4y1p1i1k1l2q1y1K1D1A9u5A1D1I1F2o1q1v1E1G1.8",".16G2v1G1E1G1H2G3F1y1o1p1w1y1G1I1D1u13A1D1J1F1w1r2b1q1p1w1H1.7",".15F1H1q2E1K1G1y1o1b1r1w1F1G1y2E1F1J1D1A1u11t1u1B1I1F1s1b2y1s1b1a1p1H1.7",".15G2q1v1K1G1b2o1a1r1k1q1w1G2K1J1I1D1A1t1u8t2u1A1D1J1w1q1k1o1y1b1n1b1v1w1.7",".15H1q1m1G2p1o1b2o1w1y1m1q1w1G1K1I2D1A2u1t8u2D1I1y1q2m1o1r1n2y1r1s1.7",".15H1m1v1H1E1b1n1m1k1o2s1o1v3H2z1I2C1A1u1t6u1A1B1I1F1m3o1a2n2b1o1v1.7",".15H1q1w1K1o1b1r1b1p1n1a3o1v2y1H1G1y1z1I2A1u3t2u1A1D1I1J1v1m2o1n1b1x2p1n2s1.7",".15H1w2K1o1s2q1r1a5p1v1w1G1H1y1w2z1I2B1A1u2A1D1I2E1q2m1n1r1x3y1n1b1E1.7",".15K1H1y1K1v1r1n1q1a6n1q1v1y1K1G1w1s3A1I2B1A1D1I2E1y1q2b1a1s1x2y1x1b1w1H1.7",".16K1v1y1H1s1m1q1n1a6s1q1w1H1F1w1s1o2v2z1I3z1E1y2q2b1a1x3y1s1q1G1M1.7",".16K1E1y1K1F1v2k1a6q2v1H1F1w2v1w5z2E1y3v1m1b1a1s1x2v1q1y1H1M1.7",".17H1F2G1E1w1v1o1a4r1q1v1y1H1G1y8E1F2E3w1m1k1n2o2v1y1H1K1.8",".18J1G1K1G1y1v1s1p1a2n1v2y1G1K1H1G1F1G6L4E2.1v1q2r1b1p1w1.11",".68",".68",".68",".68",".68",".68",".68"]},"bubble":{"w":164,"h":78,"pal":{"O":"#8ccbf4","o":"#b6e0fa","H":"#f7fcff","w":"#ffffff","p":"#f1f9ff","q":"#e0f1fd","r":"#cde8fb","s":"#b8dcf7","t":"#9fd0f3"},"rows":[".164",".68H12.27H12.45",".66H2O12H2.24H1O12H1.44",".65H1O2w12O2H1.22H1O1w12O1H1.43",".64H1O1w16O1H1.7H6.7H1O1w14O1H1.42",".63H1O1w18O1H1.3H3O6H3.3H1O1w16O1H1.41",".51H6.5H1O1w20O1H1.1H1O3w6O3H1.1H1O1w18O1H1.40",".48H3O6H3.2H1O1w20O1H2O1w12O1H1O1w20O1H1.39",".47H1O3w6O3H2O1w22O2w14O1w21O1H1.2H8.29",".46H1O1w12O1H1O1w60O1H3O8H2.27",".45H1O1w14O1w62O3w8O2H2.25",".31H8.5H1O1w91O2H1.24",".29H2O8H2.2H1O1w94O1H1.23",".27H2O2w8O2H2O1w96O1H1.22",".26H1O2w12O2w98O1H1.21",".25H1O1w114O1H1.21",".24H1O1w116O1H1.20",".23H1O1w117O1H1.20",".23H1O1w118O1H1.19",".22H1O1w119O1H1.19",".22H1O1w119O1H6.14",".21H1O1w121O6H3.11",".16H6O1w127O3H1.10",".13H3O6w131O1H1.9",".12H1O3w138O1H1.8",".11H1O1w142O1H1.7",".10H1O1w144O1H1.6",".9H1O1w146O1H1.5",".8H1O1w147O1H1.5",".7H1O1w148O1H1.5",".7H1O1w149O1H1.4",".6H2O1w149O1H1.4",".5H1O2w151O1H1.3",".4H1O1w154O1H1.2",".3H1O1w156O1H1.1",".2H1O1w157O1H1.1",".1H1O1w158O1H1.1",".1H1O1w158O1H1.1",".1H1O1w156p2O1H1.1",".1H1O1p1w155p2O1H1.1",".1H1O1p2w153p2q1O1H1.1",".1H1O1q1w1p1w153q2O1H1.1",".1H1O1p1q1p4w148p1q2r1O1H1.1",".1H1O1r1p1q1w1p1w1p1w147p2r2O1H1.1",".1H1O1q1r1q2p1q1p1w146p1q1r2o1O1H1.1",".1H1O1s1q1r1p1q1p1q1w145p1w1q2s1o1O1H1.1",".1H1O1o1s1q1r1q1r1p2w141p4q2s1o1O1H1.2",".1H1O1o1r1s1q1r1q1r1w1p1w135p1w1p1w1p1w1p2q1p1r1o1O1H1.3",".2H1O1o1s2r1s1q2p2w134p5q3p1r1s1O1H1.4",".3H1O1o1r1s1r1s1p1q1w1p1w133q1p1q1p1q1p1q2r1q1o1O1H1.4",".4H1O1o3r2p1q1p4w6p1w122p2q1p1q1p1r1q1r1q1s1O1H1.5",".5H1O3o1q1r1p1q1w1p1w1p1w1p1w1p1w1p1w121p1w1r1q1r1q1r1q1r2s1o1O1H1.5",".6H3O1s1q1r1q2p1q1p8w119p2q2r1q1r1q1s3o1O1H1.6",".9H1O1s1q1r1p1q1p1q1p1q1p1q1p1q1p1w118p1w1q1p1s1r1s1r1s1r1s1o2O1H1.6",".9H1O1o1s1q1r1q1r1p1q1p1q1p1q3p1w105p3w6p4q1p1r2s1r1s1r1o2O2H1.7",".9H1O1o1r1s1q1r1q1r1q1r1q1r1q1r1q1p1w105p1w1p1w1p1w1p1w1p1w1p1w1q1p1r1q1o5O2H2.8",".10H1O1o1s2r1s1q1r1q1r1q1r3q1p2w101p3q2p6q3p1r1q1s1O5H2.10",".11H1O1o1r1s1r1s1r1s1r1s1r1s1r1q1p2w15p1w85p2q1p1q1p1q1p1q1p1q1p1q1p1r1q1s1O1H5.12",".12H1O1o3r1s1r1s1r1s1o1s1q2p3w12p2w68p1w14p3q2r1q2p1q1p1q1p1r1q1r1q1s1o1O1H1.16",".13H1O3o6O1o1r1q2p2w1p1w7p1w1p1w1q1w67p1w1p1w13p2q2r1q1r1q1r1q1r1q1r1q1r1q1s1r1o1O1H1.16",".14H3O6H1O1s1r1q3p12q1p2w66p1q1p4w6p5q2r2s2r1q1r1q1r1q1s3r1o1O1H1.17",".17H6.1H1O1r2q2p1q1p2w1p1w1p1w1q1p1q1p1r1p2w43p1w21q1p1q1w1p1w1p1w1p1w1p1w1p1w1p2q2r2s1r1s1r1s1r1s1r1s1r1s1r1o1O1H1.18",".24H1O1o1r2q2p1q1p1q1p1q1p1q1p1q1p1r1q2p2w18p3w20p3w18p3r1p1q1p1q1p7q1p1q2r2s1o3s1r1s1r1s1r1o3O1H1.19",".24H1O1o1s1r2q1r1q2p1q1p1q1p1r1q1r1q1s1q2w1p1w17p3w19p1w1q1w1p1w17p2r1q1r1p1q1p1q1p1q1p1q1p1q1p1q2r2s1o1O3o6O3H1.20",".25H1O1o1s2r1q1r1q1r1q1r1q1r1q1r1q1s1r2q2p3w12p3q2p3w16p2q3p3w12p3q3s1q1r1q1r1q2p1q4r1q1r2s1o1O1H3O6H3.21",".26H1O1o1s1r1s1r2q1r1q1r1q1s1r1s1r1o1r2p1q1w1p1w1p1w9p1w1p2q3p2w1p1w13p1w1q1p1r1p1q1w1p1w1p1w9p1w1p2q2s1r1s1q1r1q1r1q1r1q1r1q1r1q1r2s1o1O1H1.3H6.24",".27H1O1o1s1r1s1r1s1r1s1r1s1r1s1r1o1O1o1q1r1p1q1p13q1p1q2r1q2p17q1p1r1q1r1p1q1p13q1p1q2r2o1r1s1r1s1q1r1q1r1q1r2s1r1s1o1O1H1.34",".28H1O1o3s1r1s1r1s1r1o3O1H1O1s1q1r1p1q1p1q1w1p1w1p1w1p1w1p2q1p1q2r3q2p1q1w1p1w1p1w1p1w1p1w1p1w1p2q1p1r1q1s1q1r1p1q1p1q1w1p1w1p1w1p1w1p2q1p1q2r2o1O1o1r1s1r1s1r1s1r1s1r1s1r1s1o1O1H1.35",".29H1O3o6O3H2O1o1s1q1r1q2p1q3p1q3p1q2r1q1r1s2r2q2p1q3p1q3p1q3p1q2r1q1s3q1r1q2p1q3p1q3p1q2r1q1r1s1o1O1H1O1o3s2r1s3o3O1H1.36",".30H3O6H3.2H1O1o1s1q1r1q1r1p1q1p1q1p1q1p1q2r1q1r2s1o1s1r2q1r1p1q1p1q1p1q1p1q1p1q1p1q2r1q1s1r1o1r1s1q1r1q1r1p1q1p1q1p1q1p1q2r1q1r2o1O1H1.1H1O3o6O3H1.37",".33H6.5H1O1o1r1s1r2q1r1q1r1q1r1q1r1q1r1q1s1r1s1o1O1o1s1r2q1r1q1r1q1r1q1r1q1r1q1r1q1r1q1s1r1o1O1o1r1s1r2q1r1q1r1q1r1q1r1q1r1q1s1r1s1o1O1H1.2H3O6H3.38",".45H1O1o1r1s1r1s1q1r1q1r1q1r1q1r2s1r1s1o1O1H1O1o1s1r1s1q1r1q1r1q1r1q1r1q1r1q1r2s1r1o1O1H1O1o1r1s1r1s1q1r1q1r1q1r1q1r2s1r1s1o1O1H1.6H6.41",".46H1O1o2s1r1s3r1s3r1s2o2O1H1.1H1O1o1s1r1s3r1s3r1s3r1s2o1O1H1.1H1O1o2s1r1s3r1s3r1s2o2O1H1.54",".47H1O2o2r1s1r1s1r1s1r1s1o2O2H1.3H1O1o2r1s1r1s1r1s1r1s1r1s1r1s1o2O1H1.3H1O2o2r1s1r1s1r1s1r1s1o2O2H1.55",".48H2O2o8O2H2.5H1O2o12O2H1.5H2O2o8O2H2.56",".50H2O8H2.8H2O12H2.8H2O8H2.58",".52H8.12H12.12H8.60",".164"]},"bear":{"w":16,"h":15,"pal":{"a":"#8a5a30","b":"#c98f55","c":"#f0b7a0","d":"#f6dcae","e":"#3a2418"},"rows":[".16",".3a2.6a2.3",".2a1b2a1.4a1b2a1.2",".1a1b1c2b1a4b1c2b1a1.1",".1a1b1c2b6c2b1a1.1",".1a1b12a1.1",".2a1b10a1.2",".1a1b12a1.1",".1a1b3e1b4e1b3a1.1",".1a1b4d1e2d1b4a1.1",".1a1b3d2e2d2b3a1.1",".2a1b2d6b2a1.2",".3a1b3d2b3a1.3",".4a2b4a2.4",".6a4.6"]},"squirrel":{"w":17,"h":16,"pal":{"a":"#8a4f24","b":"#d9923f","c":"#f2bb6b","d":"#fbe6bc","e":"#2a1a10"},"rows":[".17",".6a1.2a5.3",".5a1b1a2c5a1.2",".4a1b3c1b3c3a1.1",".3a1b4c2b1c4a1.1",".2a1b5a1c3b2c1a1.1",".1a1b2e1b3a1c2b3c2a1",".1a1b1e1d2b3c2b3c2a1",".2a1d3b3c2b3c2a1",".3a1b1d2b2c2b3c1a1.1",".3a1d4b1c3b2c1a1.1",".3a1d4b2c2b2c1a1.1",".3a1d4b3c3a1.2",".3a1b1d2b3a4.3",".4a1b5a1.6",".5a5.7"]},"cd":{"w":38,"h":39,"pal":{"a":"#fbfbfe","b":"#f3f9fb","c":"#f3f5fe","d":"#f2effd","e":"#eaf4fb","f":"#e0f3f3","g":"#e6edfe","h":"#d7edf9","i":"#eee7fb","j":"#e2e6fe","k":"#e7def9","l":"#e8daf6","m":"#d9e6fd","n":"#cee7fc","o":"#dbdbfd","p":"#d1dbfc","q":"#9db0ee","r":"#4e71de","s":"#315ad8","t":"#3058d8","u":"#2f58d8","v":"#2f58d7","w":"#2e58d8","x":"#2c54d2","y":"#244bc4"},"rows":[".16w1u5.16",".12u1w1u3s1r2s1u5.12",".10u3r1q2m1e2d2o1q2r1u3.10",".8u1v1t1r1p1g1e2c4d1g2j2p1r1s1v1u1.8",".7u2r1p1f2b1a3c4d1g2j2o1p1r1u2.7",".6u2q1h1f1b1a2b5c2d2g1j2o3q1t1u1.6",".5u1s1q1h1f1a2b1e2b3a2c1d2i1j2o3p1q1s1u1.5",".4u2q1h1f1a1b1f2e1b3a4c1d1i1j2o3p2q1t1u1.4",".3u2q1h1f1a1e1f3e1b3a4c1d1i1j2o3p3q1u2.3",".3v1r1n1f1a1e1f4e2b2a3c1d2i1j2o7r1v1.3",".2u1t1p1h1a1b1f6e1b3a2c1d1i1j2o8p1s1u1.2",".2u1r1n1e1a1h1f6e1b3a2c1d1i1j2o9r1u1.2",".1u2q1h1a1f1h1f7e1b2a2c1d1j2o4j6p1u1v1.1",".1w1r1n1f1a1h3f7h1q4o1j1o3k1j8r1u1.1",".1u1q1n2h5f5q1s2r2s2q1o2j3i3g3j1q1u1.1",".1u1q1n3h6f2q1u1q1m1e2m1q1u1q1j2i2d5g2p1u2","w1u1p1n4h6n1s1q1e1j1q2j1e1q1s1o1d4c2d3g1j1u1v1","u1s1n7h4q1s1m1j1r4j1m1s1q1c4a2c3d2s1v1","u1s1n11r2e1q1r1a2r1q1e1r1q1a7c3d1r1v1","u1s1n11r2e1q1r1a2r1q1e1r1q1a8c2d1r1v1","u1s1n5h6q1s1m1j1r4j1m1s1q1c3b1a2c3d1e1s1x1","u2p1n2m1h4g3m1s1q1e1j1q2j1e1q1s1m1e2c6e2j1u1x1",".1u1q1n1m3g4e2c1q1u1q1m1e2m1q1u1q1g3e6g2p1u1x1",".1u1q1m3g3e3c1b1a1q1s2r2s2q1m2j1g3e2g4q1u1x1",".1u1r1m2j1g2e2c2a3c1k1q1r2q1p1j1m3j2g5j2r1v1y1",".1u2p1m1g2e2c1b1a4d2i1l3k2o1m3j7p1t1x1.1",".2u1r1j1g2e1c2a4c1d2i1l3k2j1m10q1u1y1.1",".2u1s1p1g2e1c2a3c1d2i2l3k3j1m8p1s1x1y1.1",".3v1r1g2e1c2a2c1d3i2l3k4o1m7r1u1y1.2",".3u2q1e1d1c4d4i2l4k3o3p4q1u1x1y1.2",".4u1t1q1d8i3l4k3o3p3q1s1v1y1.3",".5v1s1q1d5i4l6k1o4p2q1s1v1y1.4",".6v1t1q1i7k1l7o3p2q1s1v1y1.5",".7v1u1r1p1i4k1l7o4p1r1u1v1y2.5",".8x1v1s1q1p1k3l7o2p1r1s1u1x1y1.7",".9y1x1u2r1q1p1l5o1q2r1t1u1x1y2.8",".11y1x1v1u3s1r2s1u3v1x1y3.9",".13y2x4v1x3y3.12",".16y7.15"]},"radio":{"w":36,"h":35,"pal":{"a":"#fceb99","b":"#fbe478","c":"#fae375","d":"#f9df6d","e":"#f7d657","f":"#eed163","g":"#87caf7","h":"#81c7f6","i":"#ccbe80","j":"#d0b160","k":"#f39c54","l":"#f39a54","m":"#d7a637","n":"#a7a692","o":"#73b7f1","p":"#6588cb","q":"#586abf","r":"#3960d4","s":"#3058d7","t":"#2f58d8","u":"#2f58d7","v":"#2e58d7","w":"#2f57d8"},"rows":[".32t2.2",".31t1p2t1.1",".31t1i2t1.1",".30t2s2u1.1",".29t3.4",".28t3.5",".28u1t1.6",".27w1t2.6",".4t24v1.7",".4t1w1t20w1t2.7",".3v1t23w1t4.4",".1t33w1.1","w1t1p1n1i28n1p1u1t1","t1p1b32p1t1","t1n1b9m1j1m1j2m1j2m1j2m1j1m1b9n1t1","t1n1c9j1a1f1a2f1a2f1a2f1a1j1d1c8n1t1","t1n1c9j1a1f1a2f1a2f1a2f1a1j1d1c8n1t1","t1n1c5i2c2m1i1j1i2j1i2j1i2j1i1m1d1c1i2c5n1t1","t1n1d3n1r1t2s1q1i1f12i1p1s1t2r1p1d3n1t1","t1n1d1i1q1t1r1p1o1p1r1s1n1d10n1s2p1o1p1r1t1r1i1d1n1t1","t1n1d1q1s1o1g4h1r1t1n1d8i1u1r1g5o1r2d1n1t1","t1n2t1o1g1a1g4h1r2d8q1r1h1g1a1g4o1t1n2t1","t1n1q1r1g8o1t1i1d1i1p1q1n1d1i1t1p1g8r1q1n1t1","t1n1s1p1h8o1t1n1i1s1p2s1i1n1t1o1h8p1u1n1t1","t1n1s1p1h8o1t1n2r3p2n1t1o1h8p1t1n1t1","t1n1q1r1h8p1t1i1n1r1p2r1n1i1t1p1h8r1q1n1t1","t1n2t1o1h7r2f2q1r3f1e1q1r1o1h6o1t1n2t1","t1n1f1q1s1o1h4o1r1t1n1e2f1n2f1e2n1t1r1o1h4o1r2f1n1t1","t1n1e1i1r1t1r1p1o1p1r1t1n1e10n1u1r1p3r1t1r1i1e1n1t1","t1n1e2f1p1r1t3q1i1e2m8e2i1q1t3r1p1f1e2n1t1","t1n1e4f1i2f1e16f1i2f1e4n1t1","t1n1k1l30k1n1t1","v1q1l32q1t1",".1t1q32u1.1",".2v1t31.2"]},"speaker":{"w":36,"h":32,"pal":{"a":"#f0f1fc","b":"#e9ebfb","c":"#e2e6f9","d":"#dee3f8","e":"#d6d6f1","f":"#b4bfee","g":"#8590dc","h":"#ef5c85","i":"#2f58d8","j":"#2f58d7","k":"#e85780","l":"#de4e78","m":"#c5406a","n":"#c33864","o":"#c03662","p":"#b9305c","q":"#b9305b","r":"#b92f5c","s":"#814291","t":"#2e57d7"},"rows":[".31o1.4",".21i1t1.7o1k1h1.3",".20i2t1.6o1k1h1k1n1.2",".18j1i3t1.5o1k1h1k1n1.3",".17i2g1f1i1t1.4o1k1h1k1n1.4",".15i1j1i1g1a1e1i1t1.3o1k1h1k1n1.5",".14i3e1a2f1i1t1.2o1k1h1k1n1o1k1.4",".12i3g1b1a3f1i1t1.1o1k1h1k1n1r1l1h2.3",".3i7.1t1i2f1a5f1i1j1o1k1h1k1n1.1p1n1h3.2",".1i12c1a6f1j1o1k1h1k1n1.3r1m1h2.2","j1i1f8g1i2a7f1o1k1h1k1n1.1l1h1.2p1l1h2.1","i2c8f1i2a6e1m1k1h1k1n1.2l1h2.2o1h2.1","i2c8f1i2a5e1m1k1h1k1n1.3p1l1h2.1p1l1h2","i2c8f1i2b4e1m1k1h1k1n1.4p1n1h2.1r1m1h2","i2c8f1i2b3e1m1k1h1k1n1s1.5r1k1h1.2n1h2","i2d8f1i2b2e1m1k1h1k1n1j1t1.5q1l1h2.1o1h2","i2d8f1i2b1e1m1k1h1k1m1g1i1t1.5q1l1h2.1o1h2","i2d8f1i2e1m1k1h1k1m1e1f1i1t1.5p1k1h1.2n1h2","i2d8f1i1j1m1k1h1k1m1e1b1f1i1t1.5o1h2.1q1m1h2","i2d8f1j1o1k1h1k1m1e1c2f1i1t1.4p1l1h2.1p1l1h2","i2d8f1o1k1h1k1m1e1c3f1i1t1.3p1l1h2.2o1h2.1","j1i1f8m1k1h1k1m1e1c4f1i1t1.4l1h2.1r1l1h2.1",".1j1i6j1o1k1h1k1m1e1c5f1i1t1.7p1m1h2.2",".2i1t4j1o1k1h1k1n1s1f1c5f1i1t1.6p1n1k1h2.2",".7o1k1h1k1n1s1i2g1d4f1i1t1.7l1h2.3",".6o1k1h1k1n1.3i3f1d2f1i1t1.7n1k1.4",".5o1k1h1k1n1.5i3g1d1f1i1t1.13",".4o1k1h1k1n1.8i2g1f1i1t1.13",".3o1k1h1k1n1.10i4t1.13",".2o1k1h1k1n1.13i2t1.13",".2k1h1k1n1.15i1t1.13",".3k1n1.31"]},"mic":{"w":26,"h":36,"pal":{"a":"#e6f3fe","b":"#cbe8ff","c":"#c7e4fe","d":"#bddffc","e":"#bbd9fa","f":"#b4dbfb","g":"#b1d7fa","h":"#acd9fc","i":"#a9d6fb","j":"#aed3f9","k":"#a3ccf9","l":"#95caf9","m":"#8bc3f7","n":"#8dbcf4","o":"#7fa4ec","p":"#6d91e7","q":"#4d77e0","r":"#3d66dc","s":"#355dd9","t":"#2f58d8","u":"#2f58d7","v":"#2e58d8","w":"#2f57d8"},"rows":[".11t4.11",".9t8.9",".7o1e1o1p1l1h2l1p1s1t1w1.7",".7e1a2f1h5k1q1t1.7",".6t1o1a2h2b2h2b1d1r1t1.6",".5t2o1h2i2h2i2h2o1t1u1.5",".5t2k1i10k1s1t1.5",".5s1p1d12p1s1.5",".5r1o1d12o1r1.5",".5t1q1k3f2k2f2k3q1t1.5",".5t1q1k3f2k2f2k3q1t1.5",".5s1p1g12p1s1.5",".5r1o1f12o1r1.5",".5t1r1l1i2l2i2l2i2l1q1t1.5",".5t1r1l1i1j1l2i1j1l2i1j1l1q1t1.5",".5s1p1i12p1s1.5",".5r1o1g12o1r1.5",".5t1s1m12s1t1.5",".5t2p1m2e1d1m2e1d1m2o1t2.5",".6u1r1m10r1t1.6","t1n1b1o1t1.1u1t1q1m8q1t1u1.1t1o1b1k1t1","t1p1b1e1s1.2t2r1p1m4o1r1t1w1.2t1g1b1o1t1",".1r1c1b1p1w1.2t3s1r2s1t2u1.2t1p1b1c1r1.1",".1t1o1b1c1q1t1.3t6.3t1q1c1b1o1t1.1",".2t1k1b1c1p1t1w1.8t2p1c1b1k1s1.2",".3r1k1b2k1q1t3w1t3u1q1l1b2j1r1u1.2",".3t1s1o1b3e1n1p4n1g1b3n1s1t1.3",".5w1q1n1c1b9k1q1v1.5",".6t2r1p1n1k1j2k1n1p1r1t2.6",".9t8.9",".11t1o2t1.11",".10t2r2t2.10",".4t1w1t16.4",".2v1r1o1n1k1j1e1d1c1b4c1d1e1j1k1n1o1r1t1.2",".2v1t1q1p2o3n6o3p2q1t1u1.2",".5t16.5"]},"paw":{"w":29,"h":28,"pal":{"a":"#cf8e83","b":"#ab724a","c":"#aa714a","d":"#a9714b","e":"#a9714a"},"rows":[".19e3c1.6",".16e1.2e4.6",".15e3c1e5.2e1.2",".15e9.1e3c1",".15e4c1e3c1e5",".15e4c1.1e1c1.2e4",".16e3.6e4",".13c1e1c1.4e8c1",".13e3c1.2e8.2",".12c1e4.1e4b2d1e3.1",".13e7b1a4b1e2.1",".13e6d1a6e2.1",".7e3.4e2c1e2b1a6e1c1.1",".6e5.1c2.3e2b1a5e2.2",".2e2.2e4c1e4.3e2b1a2b1e2.3",".1e4.1e9.4e5c1.4","c1e4.1e9.14","e5.2e2.1e4c1.14","e5.5c1e3.15",".1e8c1.4e2.13",".2b1e8.2e4.12",".2e3b2d1e4c1e4.12",".2e2a5e8.12",".2e2a6e6c1.12",".2e2a6e2c1e3.13",".3e1b1a5e2.17",".4e1c1a3e3.17",".5e5c1.18"]},"notes":{"w":24,"h":24,"pal":{"a":"#e7b311","b":"#7391be","c":"#3a74ee","d":"#3872ec","e":"#326ae5","f":"#2d61db","g":"#295cd8","h":"#2354d4","i":"#2050d1","j":"#1f4fd0","k":"#1e4fd0","l":"#1f4ed0","m":"#1e4ecf"},"rows":[".18j2.4",".15j1h1f1g1j1.4",".11j1h1g1e1d1c2f1j1.4",".7j1i1g1f1e1d1c4d1f1j1.4",".5i1f1e1d1c5d1e1g1h1j2.4",".5g1c4d1e1f1h1j2.2k1j1.4",".5g1c1d1e1g1i1j1.3i1g1f2j1.4",".5i1h1j1.3j1h1f1e1d1c2e1j1.4",".5j1k1.1i1g1e1d1c2d1e1f1h1m1j1.4",".5h1f1e1d1c1d1e1f1g1j1.3j2.4",".5f1c1d1e1g1h1.7j2.4",".5h2j1.10j2.2a1.1",".5j1l1.11j1g1a4",".5j1l1.11j1g1a4",".5j1l1.11j2.2a1.1",".5j1l1.8j3l1j1.2a1.1",".5j1l1.7f1b1c1d1g1j1.4",".5j1l1.6j1c1b1c2d1h1.4",".2m1j1k1j1l1.6k1e1c3d1i1.4","j1c2e1f1j1l1.7i1f3h1.5","f1b2c2f1l1.17","f1c4f1.18","j1f1e2f1j1.18",".2j2.20"]},"yheart":{"w":14,"h":11,"pal":{"o":"#b86e00","y":"#ffd02a","w":"#ffffff","s":"#f09a00"},"rows":[".2o4.2o4.2",".1o1y4o2y4o1.1","o1y2w1y9o1","o1y1w1y10o1","o1y12o1",".1o1y9s1o1.1",".2o1y8o1.2",".3o1y6o1.3",".4o1y4o1.4",".5o1y2o1.5",".6o2.6"]}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+/* ═══ 도트 → SVG 변환 ═══ */
+const unrle=rows=>rows.map(r=>{ let s='',m; const re=/(.)(\d+)/g; while((m=re.exec(r))) s+=m[1].repeat(+m[2]); return s; });
+function svgOf(w,h,pal,grids){
+  const by={};
+  grids.forEach(g=>g.forEach((row,y)=>{
+    let x=0; while(x<w){ const ch=row[x]; if(!ch||ch==='.'){ x++; continue; } let j=x; while(j<w&&row[j]===ch) j++; (by[ch]||(by[ch]=[])).push(`M${x} ${y}h${j-x}v1h${x-j}z`); x=j; }
+  }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" preserveAspectRatio="none">`+
+    Object.keys(by).map(k=>`<path fill="${pal[k]}" d="${by[k].join('')}"/>`).join('')+`</svg>`;
+}
+const starBmp=r=>{ const n=r*2+1, g=[]; for(let y=0;y<n;y++){ let row=''; for(let x=0;x<n;x++){ const dx=Math.abs(x-r), dy=Math.abs(y-r);
+  row+=(dx===0&&dy===0)?'w':(dx===0||dy===0)?(Math.max(dx,dy)<=r*.5?'w':'b'):(dx+dy<=Math.ceil(r/2)+1&&dx<=Math.floor(r/2)&&dy<=Math.floor(r/2)?'b':'.'); } g.push(row); } return g; };
+const STARPAL={g:{b:'#ffd23c',w:'#fffbd0'},w:{b:'#bfe3ff',w:'#ffffff'},u:{b:'#7cc4ff',w:'#ffffff'}};
+
+const lineHeart=(pal='B')=>`<svg class="lh ${pal==='Y'||pal==='P'?pal:''}" viewBox="0 0 42 36" aria-hidden="true"><g transform="translate(6.2 0) skewX(-10)">
+  <path class="ln" stroke="url(#lh-${pal})" d="M19.2 32.4C9 25 2.5 18.5 3.5 11.5C4.5 5 11 2.5 15.5 5.5C18 7.2 19.5 9 21 11.5C22.5 9 24 7.2 26.5 5.5C31 2.5 37.5 5 38.5 11.5C39.5 18.5 33 25 22.8 32.4"/>
+  <path class="hi" d="M7 11C7.4 7.6 10.2 5.8 13 6.4"/>
+  <path class="sg" style="--gd:${(Math.random()*2.6).toFixed(2)}s" d="M11.5 3.5L12.4 6.1L15 7L12.4 7.9L11.5 10.5L10.6 7.9L8 7L10.6 6.1Z"/></g></svg>`;
+function mount(el){
+  let w,h,html;
+  if(el.dataset.sp){ const s=SP[el.dataset.sp]; w=s.w; h=s.h; html=svgOf(w,h,s.pal,[unrle(s.rows)]); }
+  else if(el.dataset.bmp==='H7'){ w=7; h=6; html=lineHeart(el.dataset.pal); }
+  else return;
+  el.style.setProperty('--w',w); el.style.setProperty('--h',h); el.insertAdjacentHTML('afterbegin',html);
+}
+$$('[data-sp],[data-bmp]').forEach(mount);
+const mkSprite=(svg,w,h,k=1)=>{ const d=document.createElement('div'); d.className='sp'; d.style.setProperty('--w',w); d.style.setProperty('--h',h); d.style.setProperty('--k',k); d.innerHTML=svg; return d; };
+
+/* ═══ ᶜ⁰ᶻʸ ᶠᴵᵘᶠᶠʸ ᴸ⁰ᵛ³ — 폰트와 무관한 도트 글자 ═══ */
+(function(){
+  const G={ 'ᶜ':['.###','#...','#...','#...','.###'], '⁰':['.##.','#..#','#..#','#..#','.##.'], 'ᶻ':['####','...#','.##.','#...','####'],
+    'ʸ':['#..#','#..#','.###','...#','###.'], 'ᶠ':['.###','#...','###.','#...','#...'], 'ᴵ':['###','.#.','.#.','.#.','###'],
+    'ᵘ':['#..#','#..#','#..#','#..#','.###'], 'ᴸ':['#...','#...','#...','#...','####'], 'ᵛ':['#...#','#...#','.#.#.','.#.#.','..#..'], '³':['###.','...#','.##.','...#','###.'] };
+  const TXT='ᶜ⁰ᶻʸ ᶠᴵᵘᶠᶠʸ ᴸ⁰ᵛ³'; const items=[...TXT].map(c=>c===' '?{sp:1,w:3}:{g:G[c],w:G[c][0].length});
+  const cols=items.reduce((a,i)=>a+i.w+1,0)-1, u=4, pad=3, W=cols*u+pad*2, H=5*u+pad*2+2;
+  let x=pad, body='';
+  items.forEach(it=>{
+    if(!it.sp){ let d=''; it.g.forEach((row,y)=>{ for(let i=0;i<row.length;i++) if(row[i]==='#') d+=`M${x+i*u} ${pad+y*u}h${u}v${u}h${-u}z`; });
+      body+=`<path d="${d}" transform="translate(0 2)" fill="#1b4fb8" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="${d}" fill="#2f6fe8" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="${d}" fill="#2f6fe8"/>`; }
+    x+=(it.w+1)*u;
+  });
+  const s=$('#cozySvg'); s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.innerHTML=body;
+})();
+
+/* ═══ 구름 글씨 : 구름 폭에 맞춤 + 글리프 점검 ═══ */
+function glyphOK(ch){
+  try{ const mkc=c=>{ const cv=document.createElement('canvas'); cv.width=cv.height=56; const g=cv.getContext('2d'); g.font='40px "Galmuri11","DotGothic16",sans-serif'; g.fillText(c,6,42); return cv.toDataURL(); };
+    return mkc(ch)!==mkc('\u{10FFFF}'); }catch(e){ return true; }
+}
+function fitTitle(){
+  const t=$('#ttl'), bub=$('#bub'); t.style.fontSize=''; const o=$('#ttlO'); const w=o.getBoundingClientRect().width, bw=bub.getBoundingClientRect().width; if(!w||!bw) return;
+  const cur=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=(cur*(bw*.68)/w)+'px';
+}
+function setupText(){
+  if(!glyphOK('𝓑')){ $('#ttlO').textContent=$('#ttlF').textContent='Bear Care Club'; $('#ttl').style.fontStyle='italic'; }
+  fitTitle();
+}
+
+/* ═══ 화면 크기에 맞춰 통째로 맞춤 (가운데 · 잘리지 않음) ═══ */
+function fit(){
+  const st=$('#stage'), wr=$('#wrap'), par=wr.parentElement, M=28;       /* M : 그림자·둥실 움직임이 잘리지 않게 두는 여유 */
+  st.style.transform='none'; wr.style.width='100%'; wr.style.height='0px';
+  const W=st.offsetWidth, H=st.offsetHeight;
+  const aw=wr.clientWidth;                                                 /* 놓인 칸(중앙 그리드)의 가로 폭 */
+  const cs=getComputedStyle(document.body);
+  const ah=innerHeight-(par===document.body?parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom):24);
+  const s=Math.max(.2,Math.min(aw/(W+2*M),ah/(H+2*M),1.3));
+  st.style.transform=`scale(${s})`; st.style.left=st.style.top=(M*s)+'px';
+  wr.style.width=((W+2*M)*s)+'px'; wr.style.height=((H+2*M)*s)+'px'; wr.classList.add('ready');
+}
+function relayout(){ fit(); fitTitle(); }
+addEventListener('resize',relayout); if(window.ResizeObserver) new ResizeObserver(()=>{ const w=$('#wrap').parentElement.clientWidth; if(w!==window.__pw){ window.__pw=w; relayout(); } }).observe($('#wrap').parentElement); addEventListener('orientationchange',()=>setTimeout(relayout,200));
+fit();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{ setupText(); fit(); setTimeout(()=>{ setupText(); fit(); },600); });
+setupText();
+
+/* ═══ 효과 : 하트 터짐 ═══ */
+function burst(x,y,n=14){
+  const L=$('#burst');
+  for(let i=0;i<n;i++){
+    const e=document.createElement('div'); e.className='bp'; const s=rand(.8,1.5)*7*3;
+    e.style.cssText=`left:${x+rand(-40,40)}px;top:${y+rand(-14,14)}px;width:${s}px;height:${s*6/7}px;--dx:${rand(-90,90)}px;--t:${rand(1,1.8)}s;animation-delay:${rand(0,.25)}s`;
+    e.innerHTML=lineHeart(Math.random()<.25?'Y':'B'); e.firstChild.style.cssText='display:block;width:100%;height:100%'; L.appendChild(e); setTimeout(()=>e.remove(),2400);
+  }
+}
+const center=el=>{ const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]; };
+
+/* ═══ 페이지 전환 (이 창 안에서) ═══ */
+function show(key){
+  const v=$('#v-'+key); if(!v) return;
+  $$('.view').forEach(e=>e.classList.toggle('on',e===v)); relayout();
+}
+/* 주소 끝 #pair 처럼 페이지마다 고유 주소가 생겨요 (GitHub Pages에서 링크 공유 · 뒤로가기 가능) */
+function nav(key){
+  const url=LINKS[key];
+  if(url){ window.location.href=url; return; }
+  if(location.hash!=='#'+key) location.hash=key; else show(key);
+}
+const fromHash=()=>{ const k=decodeURIComponent(location.hash.slice(1)); show($('#v-'+k)?k:'main'); };
+addEventListener('hashchange',fromHash);
+$$('.ni').forEach(a=>{
+  a.addEventListener('click',e=>{ e.preventDefault(); const [x,y]=center(a); burst(x,y,10); setTimeout(()=>nav(a.dataset.key),240); });
+});
+
+/* ═══ 곰입장 : 입력을 시도하면 자동으로 채워짐 ═══ */
+Object.keys(FILL).forEach(id=>{
+  const el=$('#'+id); const fill=()=>{ if(!el.value){ el.value=FILL[id]; el.dispatchEvent(new Event('input',{bubbles:true})); const [x,y]=center(el); burst(x,y,6); } };
+  el.addEventListener('focus',fill); el.addEventListener('click',fill);
+  el.addEventListener('keydown',e=>{ if(!el.value&&!e.metaKey&&!e.ctrlKey&&e.key.length===1){ e.preventDefault(); fill(); } });
+});
+$('#login').addEventListener('click',e=>{ const [x,y]=center(e.currentTarget); burst(x,y,16); setTimeout(()=>nav(AFTER_LOGIN.bear),380); });
+$('#bearForm').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#login').click(); } });
+$('#lovers').addEventListener('click',e=>{ const [x,y]=center(e.currentTarget); burst(x,y,18); setTimeout(()=>nav(AFTER_LOGIN.animal),380); });
+$('#nick').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#lovers').click(); } });
+
+/* ═══ 하트 선 + 지나가는 반짝이 ═══ */
+(function(){
+  const host=$('#hline'); const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','w'); svg.setAttribute('viewBox','0 0 120 36'); svg.setAttribute('preserveAspectRatio','none');
+  svg.innerHTML=`<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="0"><stop offset="0" stop-color="#9fd4ff" stop-opacity="0"/><stop offset=".25" stop-color="#8fc6ff"/><stop offset=".7" stop-color="#6f8cff"/><stop offset="1" stop-color="#b58cff" stop-opacity=".9"/></linearGradient></defs>
+    <path id="hp" d="M2 30 C 18 2, 40 2, 56 18 S 92 34, 118 16" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 2px rgba(130,195,255,.95))"/>
+    <g id="spk" opacity="0"><path d="M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6Z" fill="#fff" stroke="#bfe3ff" stroke-width=".8"/></g>`;
+  host.appendChild(svg);
+  const hh=document.createElement('div'); hh.className='hh'; const sp=mkSprite(lineHeart('V'),7,6); sp.style.setProperty('--sw','2.8px'); hh.appendChild(sp); host.appendChild(hh);
+  const p=svg.querySelector('#hp'), spk=svg.querySelector('#spk'), L=p.getTotalLength(); let t0=null;
+  const tick=t=>{ if(t0===null) t0=t; const T=3200, ph=((t-t0)%T)/T, a=ph/.55;
+    if(a<=1){ const pt=p.getPointAtLength(a*L); spk.setAttribute('transform',`translate(${pt.x} ${pt.y}) scale(${.5+Math.sin(a*Math.PI)*1.1}) rotate(${a*180})`); spk.setAttribute('opacity',Math.sin(a*Math.PI)); } else spk.setAttribute('opacity',0);
+    requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+})();
+
+/* ═══ 구름 위 반짝임 ═══ */
+(function(){
+  const host=$('#bub'); const list=[[8,26,'w',3],[22,70,'g',2],[40,12,'w',2],[61,78,'w',3],[78,20,'g',3],[90,58,'w',2],[50,48,'u',2],[30,40,'w',1],[70,40,'g',2]];
+  list.forEach(([x,y,kind,r],i)=>{ const svg=svgOf(r*2+1,r*2+1,STARPAL[kind],[starBmp(r)]); const d=mkSprite(svg,r*2+1,r*2+1,1.15);
+    d.classList.add('tw'); d.style.cssText+=`;left:${x}%;top:${y}%;--d:${1.8+(i%5)*.35}s;--dl:${((i*.43)%3).toFixed(2)}s`; host.appendChild(d); });
+})();
+if(location.hash) fromHash();
+relayout();
+</script>
+</body>
+</html>
