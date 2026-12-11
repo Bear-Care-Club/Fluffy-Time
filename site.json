@@ -223,7 +223,13 @@
   "about": "",
   "letterLink": "",
   "bgmAutoplay": true,
-  "bgm": [],
+  "bgm": [
+    {
+      "id": "DC13_hnbzCA",
+      "title": "Y",
+      "artist": "프리스타일"
+    }
+  ],
   "locks": {
     "normal": {
       "name": "비밀글",
