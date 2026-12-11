@@ -95,7 +95,14 @@
     }
   ],
   "cards": {
-    "trait": [],
+    "trait": [
+      {
+        "title": "Test",
+        "emo": "✨",
+        "color": "#7cc4ff",
+        "html": "<p>언젠가는 적겠죠?</p>"
+      }
+    ],
     "ng": []
   },
   "gallery": [],
