@@ -482,6 +482,10 @@ addEventListener('message',e=>{
 lb.addEventListener('click',go);
 [uid,pw].forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }));
 
+/* ═══ 첫 누름 → 사이트에 알려서 BGM 시작 ═══ */
+(function(){ let sent=false; const g=()=>{ if(sent) return; sent=true; try{ if(window.parent!==window) window.parent.postMessage({t:'bcc-gesture'},location.origin==='null'?'*':location.origin); }catch(e){} };
+  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,g,{capture:true,passive:true})); })();
+
 /* ═══ 곰 아껴주기 / 다람쥐 아껴주기 → 하트 ═══ */
 const burstLayer=$('#burst');
 function burst(x,y){

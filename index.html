@@ -749,6 +749,22 @@
   .intro{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;display:block;background:linear-gradient(160deg,#c2e1ff 0%,#eaf4ff 34%,#fff5c0 64%,#cfe7ff 100%);transition:opacity .6s ease}
   .intro.out{opacity:0;pointer-events:none}
   html.entered .intro:not(.out){display:none}
+  /* 첫 화면 위 작은 BGM 플레이어 */
+  .ibgm{position:fixed;z-index:101;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+    width:min(340px,calc(100vw - 24px));height:40px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.82);border:2px solid #2f6fe0;
+    box-shadow:0 6px 18px rgba(47,111,224,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12.5px;color:#1d2f55;transition:opacity .5s}
+  html.entered .ibgm{opacity:0;pointer-events:none;visibility:hidden}
+  /* 로그인 창을 가리지 않게 : 가로 화면은 왼쪽 빈자리, 세로 화면은 위쪽 빈자리 */
+  @media (orientation:landscape){ .ibgm{left:12px;top:12px;bottom:auto;transform:none;width:clamp(76px,calc((100vw - min(920px,100vh - 24px))/2 - 24px),300px)} }
+  @media (orientation:portrait){ .ibgm{top:max(10px,env(safe-area-inset-top));bottom:auto} }
+  @media (orientation:landscape) and (max-aspect-ratio:13/10){ .ibgm .ib-t{display:none} .ibgm{width:76px} }
+  .ib-play,.ib-nx{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #e8a400;background:linear-gradient(#fff7c2,#ffd23a);color:#2a45b0;font-size:11px;cursor:pointer;display:grid;place-items:center;padding:0}
+  .ib-nx{border-color:#b9cdee;background:#fff;font-size:12px}
+  .ib-play .i2{display:none} .ibgm.playing .ib-play .i1{display:none} .ibgm.playing .ib-play .i2{display:inline}
+  .ib-t{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+  .ib-t span{display:inline-block}
+  .ibgm.playing .ib-t span{animation:ibmq 12s linear infinite}
+  @keyframes ibmq{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(min(0px,calc(-100% + 200px)))}}
   html:not(.entered) body{overflow:hidden}
   html:not(.entered) .mw{visibility:hidden}
   .ava .spk.hb{width:12%}
@@ -1000,6 +1016,11 @@
   </div>
 </div>
 <div id="ytBox" aria-hidden="true"><div id="ytp"></div></div>
+<div id="introBgm" class="ibgm" role="group" aria-label="BGM">
+  <button type="button" class="ib-play" id="ibPlay" aria-label="BGM 재생 / 일시정지"><span class="i1">▶</span><span class="i2">❚❚</span></button>
+  <span class="ib-t"><span id="ibTx">♪ BGM</span></span>
+  <button type="button" class="ib-nx" id="ibNext" aria-label="다음 곡">⏭</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3490,10 +3511,13 @@ const BGM=(function(){
 
 /* 아래 라디오 줄 : 지금 나오는 곡 */
 document.addEventListener('bgm',e=>{
+  $('#ibTx').textContent='♪ '+e.detail.txt; $('#introBgm').classList.toggle('playing',e.detail.playing);
   const rt=$('#rt'), rtx=$('#rtx'); rtx.textContent='♪ '+e.detail.txt; $('#rPlay').classList.toggle('playing',e.detail.playing);
   requestAnimationFrame(()=>BGM.fitMq(rt,rtx));
 });
 $('#rPlay').addEventListener('click',()=>BGM.toggle());
+$('#ibPlay').addEventListener('click',()=>BGM.toggle());
+$('#ibNext').addEventListener('click',()=>$('#bNext').click());
 
 /* ═══ 시작 ═══ */
 addEventListener('hashchange',route);
@@ -3518,8 +3542,14 @@ function enterSite(){
   window.focus(); route();
   if(siteReady&&SITE.bgmAutoplay!==false) BGM.start();
 }
+/* 첫 화면을 처음 누르면 BGM 시작 (그 누름이 브라우저의 소리 허락이 돼요) */
+let introGest=false;
 addEventListener('message',async e=>{
   const fr=$('#intro');
+  if(fr&&e.source===fr.contentWindow&&e.data&&e.data.t==='bcc-gesture'){
+    if(introGest) return; introGest=true; await siteP;
+    if(SITE.bgmAutoplay!==false) BGM.start(); return;
+  }
   if(!fr||e.source!==fr.contentWindow||!e.data||e.data.t!=='bcc-enter') return;
   await siteP;
   const k=String(e.data.k||''), reply=m=>{ try{ fr.contentWindow.postMessage(m,location.origin==='null'?'*':location.origin); }catch(err){} };
