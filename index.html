@@ -131,6 +131,10 @@
   .face svg{display:block;width:100%;height:100%}
   .grp .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .grp .st{margin-left:auto;flex:none;font-size:11px;color:#1f8a4c;font-family:var(--ui)}
+  .grp li.fr-row a,.grp li.fr-row span.row{align-items:flex-start}
+  .fr-t{display:grid;gap:1px;min-width:0;flex:1}
+  .grp .fr-t .nm{white-space:normal;overflow-wrap:anywhere}
+  .fr-memo{display:block;font-size:11.5px;line-height:1.45;color:#1f8a4c;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
   .grp .empty{font-family:var(--read);font-size:12.5px;color:var(--sub);padding:4px}
 
   /* 가운데 : 내용 */
@@ -679,6 +683,11 @@
   .mp3>div:first-child{width:100%;height:100%}
   .mp3 svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(47,88,216,.22))}
   .playing .mp3{animation:mbob 2.2s ease-in-out infinite}
+  .cb.rep{width:28px;height:28px}
+  .cb.rep span{font-size:13px;line-height:1}
+  .cb.rep.one{background:#ffe45c}
+  .pa-file{display:flex;justify-content:center;width:100%;height:30px;margin:4px 0;box-sizing:border-box}
+  .pa-fname{display:block;font-size:11px;color:var(--sub);overflow-wrap:anywhere}
   @keyframes mbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
   .eq{position:absolute;left:28.3%;top:40.5%;width:43.5%;height:28.6%;display:flex;align-items:flex-end;justify-content:center;gap:9%;padding:7% 0}
   .eq i{display:block;width:13%;height:100%;background:#2f6fe8;transform-origin:bottom;transform:scaleY(.2)}
@@ -689,7 +698,7 @@
   .mt span{display:inline-block}
   .mt.mq{text-align:left}
   .mt.mq span{animation:mq var(--mt,8s) linear infinite}
-  .mc{display:flex;align-items:center;justify-content:center;gap:8px}
+  .mc{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
   .cb{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #e8a400;cursor:pointer;color:#2a45b0;display:grid;place-items:center;
     background:linear-gradient(#fff9b0 0%,#ffe45c 45%,#ffc928 100%);box-shadow:0 3px 0 #d28e00,inset 0 2px 0 rgba(255,255,255,.9);transition:transform .12s}
   .cb.big{width:42px;height:42px}
@@ -699,7 +708,7 @@
   .cb .ic-pause{display:none}
   .playing .cb .ic-play{display:none}
   .playing .cb .ic-pause{display:block}
-  .btn.ls{height:28px;padding:0 12px;font-size:13px;margin-left:4px}
+  .btn.ls{height:28px;padding:0 10px;font-size:12.5px;margin-left:2px}
   .mh{min-height:16px;font-family:var(--read);font-size:12px;line-height:16px;color:var(--sub);text-align:center}
   .mh:empty{display:none}
   .mh.err{color:#c0341f}
@@ -958,13 +967,16 @@
         <button class="cb" id="bPrev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
         <button class="cb big" id="bPlay" type="button" aria-label="재생 / 일시정지"><svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
         <button class="cb" id="bNext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button>
+        <button class="cb rep" id="bRep" type="button" aria-label="전체 반복" title="전체 반복"><span>🔁</span></button>
         <button class="btn ls" id="bList" type="button" aria-expanded="false" aria-controls="pl">목록</button>
       </div>
       <div class="mh" id="mh" role="status"></div>
       <div class="pl" id="pl" hidden>
         <ol id="plList"></ol>
         <form class="pa host-only" id="plAdd" autocomplete="off">
-          <input class="in" name="url" type="text" placeholder="유튜브 링크" spellcheck="false" aria-label="유튜브 링크">
+          <input class="in" name="url" type="text" placeholder="유튜브 링크 또는 음악 파일 주소" spellcheck="false" aria-label="유튜브 링크 또는 음악 파일 주소">
+          <label class="mini upl pa-file" title="광고 없음 · mp3 등 20MB까지">🎵 음악 파일 올리기<input type="file" name="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" hidden></label>
+          <small class="pa-fname">파일로 넣은 곡은 광고가 없어요 (20MB까지)</small>
           <div class="two"><input class="in" name="title" type="text" placeholder="곡 제목 (자동)" aria-label="곡 제목"><input class="in" name="artist" type="text" placeholder="아티스트 (자동)" aria-label="아티스트"></div>
           <button class="btn" type="submit">곡 추가</button>
         </form>
@@ -1721,7 +1733,9 @@ function buddies(){
   const prow=(i)=>{ const pr=SITE.pairs[i], li=h('li','pair-row'), a=h('a'), nm=h('span','nm',pr.name); a.href='#pair/'+(i+1);
     nm.append(h('small',null,`${pr.f.name} ♡ ${pr.m.name}`)); a.append(faceEl(AV[PAIR_AV[i][1]]),faceEl(AV[PAIR_AV[i][0]]),nm); a.style.setProperty('--ph',pr.heart); li.append(a); return li; };
   wrap.append(grp('페어',`(${SITE.pairs.length}쌍)`,SITE.pairs.map((_,i)=>prow(i)),''));
-  const ppl=SITE.friends.people; wrap.append(grp('사육사 친구들',`(${ppl.length})`,ppl.map(x=>row(anonAvatar(x.name),x.name,x.memo,/^https?:\/\//i.test(x.url||'')?x.url:'#main')),'아직 없어요'));
+  const frow=x=>{ const li=h('li','fr-row'), ok=/^https?:\/\//i.test(x.url||''), a=h(ok?'a':'span',ok?null:'row'); if(ok){ a.href=x.url; a.target='_blank'; a.rel='noopener noreferrer'; }
+    const t=h('span','fr-t'); t.append(h('span','nm',x.name)); if(x.memo) t.append(h('small','fr-memo',x.memo)); a.append(faceEl(anonAvatar(x.name)),t); li.append(a); return li; };
+  const ppl=SITE.friends.people; wrap.append(grp('사육사 친구들',`(${ppl.length})`,ppl.map(frow),'아직 없어요'));
   const bn=h('div','banners side-bn');
   SITE.friends.banners.forEach(b=>{ const a=h(/^https?:\/\//i.test(b.url||'')?'a':'span','bn'); if(a.tagName==='A'){ a.href=b.url; a.target='_blank'; a.rel='noopener noreferrer'; } a.title=b.name||'';
     if(/^https:\/\//i.test(b.img||'')){ const im=h('img'); im.src=b.img; im.alt=b.name||'배너'; im.loading='lazy'; a.append(im); } else a.append(h('span','bn-t',b.name||'배너')); bn.append(a); });
@@ -2372,20 +2386,20 @@ const SMS=(function(){
   return {reset,sync};
 })();
 
-/* ═══ 메인 : 오늘의 날씨 (광주) ═══ */
+/* ═══ 메인 : 오늘의 날씨 (뉴욕 브루클린) ═══ */
 const WX_CODE={0:['☀️','맑음'],1:['🌤️','대체로 맑음'],2:['⛅','구름 조금'],3:['☁️','흐림'],45:['🌫️','안개'],48:['🌫️','짙은 안개'],51:['🌦️','약한 이슬비'],53:['🌦️','이슬비'],55:['🌧️','강한 이슬비'],
   56:['🌧️','어는 이슬비'],57:['🌧️','어는 이슬비'],61:['🌦️','약한 비'],63:['🌧️','비'],65:['🌧️','강한 비'],66:['🌧️','어는 비'],67:['🌧️','어는 비'],71:['🌨️','약한 눈'],73:['🌨️','눈'],75:['❄️','폭설'],77:['🌨️','싸락눈'],
   80:['🌦️','소나기'],81:['🌧️','소나기'],82:['⛈️','강한 소나기'],85:['🌨️','눈 소나기'],86:['❄️','강한 눈 소나기'],95:['⛈️','뇌우'],96:['⛈️','우박 뇌우'],99:['⛈️','강한 우박 뇌우']};
-const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=35.1595&longitude=126.8526&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1';
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=40.6782&longitude=-73.9442&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FNew_York&forecast_days=1';
 let WX=null, wxP=null;
 function loadWeather(){
   if(wxP) return wxP;
-  try{ const c=JSON.parse(sessionStorage.getItem('bcc_wx')||'null'); if(c&&Date.now()-c.t<30*6e4){ WX=c.d; return wxP=Promise.resolve(WX); } }catch(e){}
-  wxP=fetch(WX_URL,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{ WX=d; try{ sessionStorage.setItem('bcc_wx',JSON.stringify({t:Date.now(),d})); }catch(e){} return d; }).catch(()=>{ WX={err:1}; return WX; });
+  try{ const c=JSON.parse(sessionStorage.getItem('bcc_wx_bk')||'null'); if(c&&Date.now()-c.t<30*6e4){ WX=c.d; return wxP=Promise.resolve(WX); } }catch(e){}
+  wxP=fetch(WX_URL,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{ WX=d; try{ sessionStorage.setItem('bcc_wx_bk',JSON.stringify({t:Date.now(),d})); }catch(e){} return d; }).catch(()=>{ WX={err:1}; return WX; });
   return wxP;
 }
 function weatherPanel(){
-  const p=h('div','panel wx'); p.append(secHead('🌈 오늘의 날씨','',h('span','wx-loc','대한민국 광주')));
+  const p=h('div','panel wx'); p.append(secHead('🌈 오늘의 날씨','',h('span','wx-loc','미국 뉴욕 브루클린')));
   const b=h('div','wx-b'); p.append(b);
   const draw=()=>{ b.textContent='';
     if(!WX){ b.append(h('p','empty','날씨 불러오는 중… ⏳')); return; }
@@ -3204,7 +3218,9 @@ const BGM=(function(){
   const clean=t=>t.replace(/\s*[\(\[【][^)\]】]*(?:official|\bmv\b|m\/v|video|audio|lyrics?|live|가사|뮤직비디오)[^)\]】]*[\)\]】]/gi,'').replace(/\s*\|.*$/,'').replace(/\s+/g,' ').trim();
   const chan=a=>(a||'').replace(/\s*-\s*Topic$/i,'').replace(/\s*VEVO$/i,'').replace(/\s*official(?:\s*channel)?$/i,'').trim();
   function parse(title,author){ const t=clean(title||''), a=chan(author), m=t.match(/^(.+?)\s+[-–—]\s+(.+)$/); return m?{artist:m[1].trim(),title:m[2].trim()}:{title:t,artist:a}; }
-  const label=t=>{ const m=meta[t.id]||{}, ti=t.title||m.title, ar=t.artist||m.artist; return ti?(ar?ti+' - '+ar:ti):'YouTube · '+t.id; };
+  const fname=u=>{ try{ return decodeURIComponent(String(u).split('?')[0].split('/').pop()).replace(/^[\w]{6,}-/,'').replace(/\.[^.]+$/,''); }catch(e){ return '음악 파일'; } };
+  const label=t=>{ const m=t.id?(meta[t.id]||{}):{}, ti=t.title||m.title, ar=t.artist||m.artist; return ti?(ar?ti+' - '+ar:ti):(t.src?'🎵 '+fname(t.src):'YouTube · '+t.id); };
+  const keyOf=t=>t.src?'a:'+t.src:t.id;
   const oembed=id=>fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>r.ok?r.json():Promise.reject()).then(j=>parse(j.title,j.author_name));
   function fetchMeta(id){ if(meta[id]) return; meta[id]={}; oembed(id).then(m=>{ meta[id]=m; render(); setNow(); }).catch(()=>{}); }
   (function art(){
@@ -3226,8 +3242,20 @@ const BGM=(function(){
     $('#mp3Art').innerHTML=bmpSvg(g.map(r=>r.join('')),{o:'#2f58d8',b:'#b6e1ff',s:'#8ccbf4',w:'#ffffff',p:'#ffc2d6',l:'#effcff',y:'#ffd02a'});
   })();
   let P=null, ready=false, cur=-1, want=false, fails=0, apiAsked=false;
-  const state=()=>{ try{ return P&&ready?P.getPlayerState():-1; }catch(e){ return -1; } };
+  /* 음악 파일 재생기 (광고 없음) */
+  const AU=new Audio(); AU.preload='none';
+  const isAu=i=>!!(tracks[i]&&tracks[i].src);
+  const auUrl=src=>/^https?:\/\//i.test(src)?src:src;
+  AU.addEventListener('playing',()=>{ if(!isAu(cur)) return; fails=0; say(''); root.classList.add('playing'); emit(); });
+  AU.addEventListener('pause',()=>{ if(!isAu(cur)) return; root.classList.remove('playing'); emit(); });
+  AU.addEventListener('ended',()=>{ if(isAu(cur)) next(true); });
+  AU.addEventListener('error',()=>{ if(!isAu(cur)||!AU.src) return;
+    const t=tracks[cur]; if(t&&t.path&&!AU.dataset.raw){ AU.dataset.raw='1'; AU.src=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${t.path}`; if(want) AU.play().catch(()=>{}); return; }
+    onErr(); });
+  const ytState=()=>{ try{ return P&&ready?P.getPlayerState():-1; }catch(e){ return -1; } };
+  const state=()=>isAu(cur)?(AU.paused?(AU.src?2:-1):1):ytState();
   const isPlaying=()=>[1,3].includes(state());
+  function ytStop(){ try{ ready&&P.pauseVideo(); }catch(e){} }
   function emit(){ document.dispatchEvent(new CustomEvent('bgm',{detail:{txt:mtx.textContent,playing:root.classList.contains('playing')}})); }
   function api(){
     if(apiAsked) return; apiAsked=true;
@@ -3247,13 +3275,16 @@ const BGM=(function(){
         if(cur>=0) load(cur,want);
         if(want) setTimeout(()=>{ if(want&&!isPlaying()) say('화면을 한 번 누르면 음악이 시작돼요 ♪'); },2200);
       },
-      onStateChange:onState, onError:onErr,
+      onStateChange:onState, onError:()=>{ if(!isAu(cur)) onErr(); },
       onAutoplayBlocked:()=>say('화면을 한 번 누르면 음악이 시작돼요 ♪')
     }});
   }
-  function load(i,go){ const t=tracks[i]; if(!t||!ready) return; try{ go?P.loadVideoById(t.id):P.cueVideoById(t.id); }catch(e){} }
+  function load(i,go){ const t=tracks[i]; if(!t) return;
+    if(t.src){ ytStop(); const u=auUrl(t.src); if(AU.dataset.k!==keyOf(t)){ AU.dataset.k=keyOf(t); delete AU.dataset.raw; AU.src=u; }
+      if(go) AU.play().catch(()=>say('화면을 한 번 누르면 음악이 시작돼요 ♪')); return; }
+    AU.pause(); if(!ready) return; try{ go?P.loadVideoById(t.id):P.cueVideoById(t.id); }catch(e){} }
   function onState(e){
-    const s=e.data;
+    const s=e.data; if(isAu(cur)) return;
     root.classList.toggle('playing',s===1||s===3);
     if(s===1){
       fails=0; say('');
@@ -3263,18 +3294,24 @@ const BGM=(function(){
     emit();
   }
   function onErr(){
-    fails++; say('이 영상은 재생할 수 없어요 (삭제됐거나 퍼가기가 막혀 있어요).',true);
+    fails++; say(isAu(cur)?'이 음악 파일을 재생할 수 없어요.':'이 영상은 재생할 수 없어요 (삭제됐거나 퍼가기가 막혀 있어요).',true);
     if(tracks.length>1&&fails<tracks.length) setTimeout(()=>next(true),1500); else want=false;
   }
   function play(i){
     if(!tracks.length) return;
-    cur=(i+tracks.length)%tracks.length; want=true; say(''); setNow(); render(); api();
-    if(ready) load(cur,true);
+    cur=(i+tracks.length)%tracks.length; want=true; say(''); setNow(); render();
+    if(isAu(cur)) load(cur,true); else { api(); if(ready) load(cur,true); }
   }
-  const next=auto=>{ if(auto&&tracks.length===1){ try{ P.seekTo(0); P.playVideo(); }catch(e){} return; } play(cur+1); };
+  let REP='all'; try{ REP=localStorage.getItem('bcc_rep')==='one'?'one':'all'; }catch(e){}
+  function showRep(){ const b=$('#bRep'), one=REP==='one'; b.classList.toggle('one',one); b.firstChild.textContent=one?'🔂':'🔁';
+    const t=one?'한 곡 반복':'전체 반복'; b.title=t; b.setAttribute('aria-label',t+' (누르면 바뀌어요)'); }
+  $('#bRep').addEventListener('click',()=>{ REP=REP==='one'?'all':'one'; try{ localStorage.setItem('bcc_rep',REP); }catch(e){} showRep(); say(REP==='one'?'🔂 한 곡 반복':'🔁 전체 반복'); setTimeout(()=>{ if(/반복$/.test(mh.textContent)) say(''); },1600); });
+  showRep();
+  const next=auto=>{ if(auto&&(REP==='one'||tracks.length===1)){ if(isAu(cur)){ AU.currentTime=0; AU.play().catch(()=>{}); return; } try{ P.seekTo(0); P.playVideo(); }catch(e){} return; } play(cur+1); };
   function toggle(){
     if(!tracks.length){ openList(true); say(isHost()?'유튜브 링크를 넣어 주세요 ♪':'아직 곡이 없어요'); return; }
     if(cur<0) return play(0);
+    if(isAu(cur)){ if(!AU.paused){ want=false; AU.pause(); } else { want=true; say(''); load(cur,true); } return; }
     const s=state();
     if(s===1||s===3){ want=false; try{ P.pauseVideo(); }catch(e){} return; }
     want=true; say(''); api();
@@ -3282,6 +3319,7 @@ const BGM=(function(){
   }
   const kick=e=>{
     if(e.target.closest&&(e.target.closest('#bgm .mc')||e.target.closest('#rPlay'))) return;
+    if(want&&isAu(cur)&&AU.paused){ AU.play().catch(()=>{}); return; }
     if(want&&ready&&[-1,5].includes(state())){ try{ P.playVideo(); }catch(err){} }
   };
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,kick,{capture:true,passive:true}));
@@ -3296,7 +3334,7 @@ const BGM=(function(){
     });
   }
   async function remove(t){
-    const old=clone(SITE.bgm); SITE.bgm=SITE.bgm.filter(x=>x.id!==t.id);
+    const old=clone(SITE.bgm); SITE.bgm=SITE.bgm.filter(x=>keyOf(x)!==keyOf(t));
     const ok=await busy(()=>saveSite('🎵 BGM 삭제: '+label(t)),'곡을 뺐어요');
     if(!ok){ SITE.bgm=old; return; } sync(false);
   }
@@ -3312,8 +3350,23 @@ const BGM=(function(){
   function openList(v){ pl.hidden=!v; bList.setAttribute('aria-expanded',String(v)); bList.textContent=v?'닫기':'목록'; requestAnimationFrame(clampNow); }
   $('#plAdd').addEventListener('submit',async e=>{
     e.preventDefault(); if(!isHost()) return;
-    const F=e.currentTarget.elements, id=ytId(F.url.value);
-    if(!id){ say('유튜브 링크를 확인해 주세요.',true); return; }
+    const F=e.currentTarget.elements, file=F.file.files[0], raw=F.url.value.trim(), id=file?null:ytId(raw);
+    if(file||(!id&&/^https:\/\//i.test(raw))){
+      if(file&&file.size>20*1024*1024){ say('음악 파일은 20MB까지예요.',true); return; }
+      let ti=F.title.value.trim(), ar=F.artist.value.trim(); if(!ti) ti=fname(file?file.name:raw);
+      let item;
+      const ok=await busy(async()=>{
+        if(file){ const nm=Date.now().toString(36)+'-'+String(file.name).replace(/[\\/:*?"<>|#%\s]+/g,'_').slice(-60), path='bgm/'+nm;
+          await putFile(path,b64(new Uint8Array(await file.arrayBuffer())),'🎵 BGM 파일 : '+ti); item={src:path,path,title:ti,artist:ar}; }
+        else item={src:raw,title:ti,artist:ar};
+        SITE.bgm.push(item);
+        try{ await saveSite('🎵 BGM 추가: '+ti); }catch(err){ SITE.bgm=SITE.bgm.filter(x=>x!==item); throw err; }
+      },file?'음악 파일을 올렸어요 🎵 (1~2분 뒤부터 재생돼요)':'곡을 넣었어요 🎵');
+      if(!ok) return;
+      F.url.value=F.title.value=F.artist.value=''; F.file.value=''; $('.pa-fname').textContent='파일로 넣은 곡은 광고가 없어요 (20MB까지)';
+      say(''); sync(false); play(tracks.findIndex(t=>keyOf(t)===keyOf(item))); return;
+    }
+    if(!id){ say('유튜브 링크나 https:// 음악 파일 주소를 넣어 주세요.',true); return; }
     let i=tracks.findIndex(t=>t.id===id); if(i>=0){ F.url.value=''; play(i); return; }
     let ti=F.title.value.trim(), ar=F.artist.value.trim();
     const ok=await busy(async()=>{
@@ -3325,21 +3378,22 @@ const BGM=(function(){
     F.url.value=F.title.value=F.artist.value='';
     say(''); sync(false); play(tracks.findIndex(t=>t.id===id));
   });
+  $('#plAdd').elements.file.addEventListener('change',e=>{ const f=e.target.files[0]; $('.pa-fname').textContent=f?'🎵 '+f.name+' · 곡 추가를 누르면 올라가요':'파일로 넣은 곡은 광고가 없어요 (20MB까지)'; });
   $('#bPlay').addEventListener('click',toggle);
   $('#bPrev').addEventListener('click',()=>tracks.length&&play(cur-1));
   $('#bNext').addEventListener('click',()=>tracks.length&&next(false));
   bList.addEventListener('click',()=>openList(pl.hidden));
   function sync(autoplay){
-    const prevId=cur>=0&&tracks[cur]?tracks[cur].id:null, prevIdx=cur;
-    tracks=(SITE.bgm||[]).filter(t=>t&&IDRE.test(t.id)).map(t=>({id:t.id,title:t.title||'',artist:t.artist||''}));
+    const prevId=cur>=0&&tracks[cur]?keyOf(tracks[cur]):null, prevIdx=cur;
+    tracks=(SITE.bgm||[]).filter(t=>t&&(IDRE.test(t.id||'')||(t.src&&(/^https:\/\//i.test(t.src)||/^bgm\//.test(t.src))))).map(t=>t.src?{src:t.src,path:t.path||'',title:t.title||'',artist:t.artist||''}:{id:t.id,title:t.title||'',artist:t.artist||''});
     if(prevId){
-      const i=tracks.findIndex(t=>t.id===prevId);
+      const i=tracks.findIndex(t=>keyOf(t)===prevId);
       if(i>=0) cur=i;
-      else if(!tracks.length){ cur=-1; want=false; try{ ready&&P.stopVideo(); }catch(e){} root.classList.remove('playing'); }
+      else if(!tracks.length){ cur=-1; want=false; try{ ready&&P.stopVideo(); }catch(e){} AU.pause(); root.classList.remove('playing'); }
       else{ cur=Math.min(prevIdx,tracks.length-1); if(want) play(cur); else load(cur,false); }
-    } else if(tracks.length){ cur=0; if(autoplay){ want=true; api(); } else load(0,false); }
+    } else if(tracks.length){ cur=0; if(autoplay){ want=true; if(isAu(0)) load(0,true); else api(); } else load(0,false); }
     else cur=-1;
-    tracks.forEach(t=>{ if(!t.title) fetchMeta(t.id); });
+    tracks.forEach(t=>{ if(!t.title&&t.id) fetchMeta(t.id); });
     render(); setNow();
   }
   function start(){ if(tracks.length&&!(want&&isPlaying())) play(cur<0?0:cur); }
