@@ -147,6 +147,35 @@
   },
   "gallery": [
     {
+      "id": "mxin7jjk8slo",
+      "sec": "n",
+      "title": "네임카드",
+      "credit": "",
+      "link": "",
+      "pair": "단바냐",
+      "note": "네임카드 test용",
+      "view": "slide",
+      "date": "2026-12-11T07:06:41.456Z",
+      "imgs": [
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxin7dod4curg.webp",
+          "enc": "gallery/n/mxin7d3h0g1ck.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        },
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxin7h36fi7ka.webp",
+          "enc": "gallery/n/mxin7d3h1h85u.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        }
+      ],
+      "cover": 1,
+      "thumb": ""
+    },
+    {
       "id": "mxin659y7rpy",
       "sec": "cms",
       "title": "백야",
