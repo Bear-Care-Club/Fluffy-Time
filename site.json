@@ -147,6 +147,49 @@
   },
   "gallery": [
     {
+      "id": "mxj554lp19uf",
+      "sec": "n",
+      "title": "glass1212",
+      "credit": "",
+      "link": "",
+      "pair": "",
+      "note": "",
+      "view": "slide",
+      "date": "2026-12-11T15:28:41.869Z",
+      "imgs": [
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxj54pbhrez4j.webp",
+          "enc": "gallery/n/mxj54ogz0byqq.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        },
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxj54u1oyrybd.webp",
+          "enc": "gallery/n/mxj54ogz17468.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        },
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxj54xqct05rv.webp",
+          "enc": "gallery/n/mxj54ogz2ry7r.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        },
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxj551g2bokqx.webp",
+          "enc": "gallery/n/mxj54ogz3yz7g.bin",
+          "mime": "image/webp",
+          "w": 1216,
+          "h": 832
+        }
+      ],
+      "cover": 0,
+      "thumb": ""
+    },
+    {
       "id": "mxin7jjk8slo",
       "sec": "n",
       "title": "네임카드",
