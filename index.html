@@ -684,6 +684,10 @@
   .mp3 svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(47,88,216,.22))}
   .playing .mp3{animation:mbob 2.2s ease-in-out infinite}
   .cb.rep{width:28px;height:28px}
+  .vol{display:flex;align-items:center;gap:8px;margin:8px 4px 0;font-size:12px;color:#2a45b0}
+  .vol input{flex:1;min-width:0;height:22px;accent-color:#ffbf1f;cursor:pointer}
+  .vol b{min-width:18px;text-align:right;font-size:12.5px}
+  .folded .vol{display:none}
   .cb.rep span{font-size:13px;line-height:1}
   .cb.rep.one{background:#ffe45c}
   .pa-file{display:flex;justify-content:center;width:100%;height:30px;margin:4px 0;box-sizing:border-box}
@@ -731,7 +735,9 @@
   .mw.folded .mb{padding:8px 12px 10px}
   .mw.folded .mb>:not(.mp3){display:none}
   .mw.folded .mp3{width:62px;cursor:pointer}
-  #ytBox{position:fixed;left:-400px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
+  /* 유튜브 플레이어 : 1픽셀 투명 (보이는 건 곰 얼굴 MP3 플레이어) */
+  #ytBox{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+  #ytBox iframe{width:1px!important;height:1px!important;border:0}
 
   /* 첫 화면 (intro.html 로그인 창) */
   .intro{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;display:block;background:linear-gradient(160deg,#c2e1ff 0%,#eaf4ff 34%,#fff5c0 64%,#cfe7ff 100%);transition:opacity .6s ease}
@@ -970,6 +976,7 @@
         <button class="cb rep" id="bRep" type="button" aria-label="전체 반복" title="전체 반복"><span>🔁</span></button>
         <button class="btn ls" id="bList" type="button" aria-expanded="false" aria-controls="pl">목록</button>
       </div>
+      <label class="vol"><span class="vol-ic" aria-hidden="true">🔉</span><input type="range" id="bVol" min="1" max="10" step="1" value="5" aria-label="음량 (1~10)"><b id="bVolN">5</b></label>
       <div class="mh" id="mh" role="status"></div>
       <div class="pl" id="pl" hidden>
         <ol id="plList"></ol>
@@ -3244,6 +3251,11 @@ const BGM=(function(){
   let P=null, ready=false, cur=-1, want=false, fails=0, apiAsked=false;
   /* 음악 파일 재생기 (광고 없음) */
   const AU=new Audio(); AU.preload='none';
+  /* 음량 1~10 (기본 5) */
+  let VOL=5; try{ const v=+localStorage.getItem('bcc_vol'); if(v>=1&&v<=10) VOL=v; }catch(e){}
+  function applyVol(){ AU.volume=VOL/10; try{ P&&ready&&P.setVolume(VOL*10); }catch(e){} $('#bVol').value=VOL; $('#bVolN').textContent=VOL; $('.vol-ic').textContent=VOL<=3?'🔈':VOL<=7?'🔉':'🔊'; }
+  $('#bVol').addEventListener('input',e=>{ VOL=Math.min(10,Math.max(1,Math.round(+e.target.value)||5)); try{ localStorage.setItem('bcc_vol',VOL); }catch(err){} applyVol(); });
+  applyVol();
   const isAu=i=>!!(tracks[i]&&tracks[i].src);
   const auUrl=src=>/^https?:\/\//i.test(src)?src:src;
   AU.addEventListener('playing',()=>{ if(!isAu(cur)) return; fails=0; say(''); root.classList.add('playing'); emit(); });
@@ -3269,9 +3281,9 @@ const BGM=(function(){
     if(P) return;
     const pv={playsinline:1,controls:0,rel:0,disablekb:1,fs:0,modestbranding:1};
     if(/^https?:$/.test(location.protocol)) pv.origin=location.origin;
-    P=new YT.Player('ytp',{width:200,height:200,playerVars:pv,events:{
+    P=new YT.Player('ytp',{width:1,height:1,playerVars:pv,events:{
       onReady:()=>{
-        ready=true; try{ P.setVolume(70); }catch(e){}
+        ready=true; applyVol();
         if(cur>=0) load(cur,want);
         if(want) setTimeout(()=>{ if(want&&!isPlaying()) say('화면을 한 번 누르면 음악이 시작돼요 ♪'); },2200);
       },
