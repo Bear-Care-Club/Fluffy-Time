@@ -83,7 +83,17 @@
       "subs": []
     }
   ],
-  "aboutBlocks": [],
+  "aboutBlocks": [
+    {
+      "t": "bubble",
+      "w": "full",
+      "bg": "none",
+      "side": "r",
+      "who": "me",
+      "name": "수",
+      "text": "곰의 수호천사\n실은 곰만을 위한 주짓수 파이터"
+    }
+  ],
   "cards": {
     "trait": [],
     "ng": []
