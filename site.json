@@ -16,7 +16,26 @@
       "m": {
         "name": "이반"
       },
-      "blocks": []
+      "blocks": [
+        {
+          "t": "timeline",
+          "w": "full",
+          "bg": "none",
+          "title": "단바냐",
+          "items": [
+            {
+              "date": "test",
+              "title": "이름",
+              "text": "멋진 일이 있었다"
+            },
+            {
+              "date": "test2",
+              "title": "이름",
+              "text": "그래서 사랑에 빠짐"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "미카엘",
