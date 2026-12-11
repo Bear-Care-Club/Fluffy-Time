@@ -104,13 +104,13 @@
     "normal": {
       "name": "비밀글",
       "hint": "000night",
-      "salt": "ce5TH6TM70rfRjS2qbYXcA==",
+      "salt": "",
       "iter": 300000
     },
     "adult": {
       "name": "19금",
       "hint": "아기곰!",
-      "salt": "0Yg/YLNcKlO97UgZxM9R0g==",
+      "salt": "",
       "iter": 300000
     },
     "gallery": {
@@ -128,11 +128,5 @@
       "check": null
     }
   },
-  "host": {
-    "v": 1,
-    "iter": 600000,
-    "salt": "HGREzmXUXxF02Mi00h9lPg==",
-    "iv": "Xh7R3KRQmbKEvWA1",
-    "ct": "rCbfDp6/atPts22r57D+VAknMcVsmpbrWtY12JIemA6LQSvZNQWaG/W+oJ5TqIzb9n6btoiexn2cR7gLzoGsgE3nLTHoHDftxpvAApxkxuqcuAtX423Y+7iEPjGE4TEcr6wMsp7Y1qP6I3Wi43jhjeZPBjDsIek9Cly/A4qsFJ804wP1elhUefKM4I8gffEWIsInjqmfeTNNzFeeygMIXQd+"
-  }
+  "host": null
 }

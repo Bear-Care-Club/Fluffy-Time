@@ -1,7 +1,7 @@
-# fluffy-time
+# Fluffy-Time
 love about fluffy fluffy bear
 
-🐻 https://bear-care-club.github.io/fluffy-time/
+🐻 https://bear-care-club.github.io/Fluffy-Time/
 
 ## 파일
 - `intro.html` : 처음 접속할 때 뜨는 로그인 창. **로그인**을 누르면 사이트로 들어가요 (창을 처음 열 때 한 번만).
@@ -84,10 +84,10 @@ love about fluffy fluffy bear
   보낸 사람 화면에는 바로 올라간 것처럼 보여요 (그 브라우저에만 보이는 표시).
 - HOST는 letter 화면의 **📮 승인 대기**(메뉴에도 있어요)에서 승인하면 그때 게시돼요. 거절하면 사라져요.
 - 설정 (처음 한 번)
-  1. GitHub에서 **새 비공개 레포**를 만들어요 (예 : `fluffy-mailbox`).
+  1. GitHub에서 **새 비공개 레포**를 만들어요 (예 : `Fluffy-Letter`).
   2. 새 토큰(Fine-grained)을 만들고 **그 레포 하나만** 고른 뒤 **Issues : Read and write** 만 줘요.
   3. 사이트 HOST 모드 → **보안** → 방명록 우편함에 레포 이름과 토큰을 넣어요.
-- 이 토큰은 손님 브라우저가 써야 해서 사이트에 들어가요. 그래서 **우편함 레포 전용**이어야 해요 (fluffy-time에 쓸 수 있는 토큰이면 거부해요).
+- 이 토큰은 손님 브라우저가 써야 해서 사이트에 들어가요. 그래서 **우편함 레포 전용**이어야 해요 (Fluffy-Time에 쓸 수 있는 토큰이면 거부해요).
 - 손님 글은 호스트만 열 수 있는 열쇠로 **암호화**돼서 우편함에 들어가요. 토큰이 새어도 내용은 못 읽어요.
 
 ## 노션 연동 버튼
@@ -127,7 +127,7 @@ love about fluffy fluffy bear
 ## 호스트 모드
 - 처음에는 첫 화면 비밀번호 칸에 **만들고 싶은 호스트 키**를 치고 로그인하면 "호스트 처음 설정" 창이 떠요.
   토큰과 잠금 비밀번호를 넣으면 브라우저가 호스트 키로 암호화해서 `site.json`의 `host` 칸에만 저장해요. 원문은 어디에도 남지 않아요.
-- 토큰은 **fluffy-time 레포 하나만**, 권한은 **Contents: Read and write**, **Issues: Read and write** 로 만들어 주세요.
+- 토큰은 **Fluffy-Time 레포 하나만**, 권한은 **Contents: Read and write**, **Issues: Read and write** 로 만들어 주세요.
 - log / letter 글은 이 레포의 **이슈**로 올라가요. Bear-Care-Club 계정이 쓴 이슈만 사이트에 보여요.
 - 잠긴 글(비밀글 · 19금)은 내용이 잠금 비밀번호로 암호화된 채 이슈에 저장돼요.
 - 호스트 상태는 그 창에서만 유지돼요. 새로고침하면 GUEST로 돌아가고, 메뉴의 **로그인**으로 다시 들어오면 돼요.

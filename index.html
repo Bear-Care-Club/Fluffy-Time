@@ -7,7 +7,7 @@
 <meta name="description" content="cozy fluffy Lov3 — Bear Care Club 홈피">
 <meta property="og:title" content="Bear Care Club">
 <meta property="og:description" content="cozy fluffy Lov3">
-<meta property="og:url" content="https://bear-care-club.github.io/fluffy-time/">
+<meta property="og:url" content="https://bear-care-club.github.io/Fluffy-Time/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2f77ee">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
@@ -983,7 +983,7 @@
    호스트 모드에서 고치면 GitHub에 자동으로 커밋돼요.
    토큰·잠금 비밀번호는 호스트 키로 암호화돼서 site.json 의 "host" 칸에만 들어가요.
    ════════════════════════════════════════════════════════════ */
-const OWNER='Bear-Care-Club', REPO='fluffy-time', BRANCH='main', SITE_FILE='site.json';
+const OWNER='Bear-Care-Club', REPO='Fluffy-Time', BRANCH='main', SITE_FILE='site.json';
 const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 const HOST_ITER=600000, LOCK_ITER=300000;
 const DEFAULT_SITE={v:1,title:'Bear Care Club',subtitle:'cozy fluffy Lov3',theme:'sky',
@@ -1558,7 +1558,7 @@ function errMsg(e){
   const s=e&&e.status;
   if(s===401) return '토큰이 틀렸거나 만료됐어요. 보안 설정에서 새 토큰을 넣어 주세요.';
   if(s===403||s===429) return TOKEN?'GitHub가 요청을 막았어요. 토큰 권한(Contents·Issues 읽기/쓰기)을 확인해 주세요.':'GitHub 요청이 잠시 몰렸어요. 조금 뒤 새로고침해 주세요.';
-  if(s===404) return TOKEN?'레포를 찾지 못했어요. 토큰이 fluffy-time 레포에 접근할 수 있는지 확인해 주세요.':'아직 글을 불러올 수 없어요.';
+  if(s===404) return TOKEN?'레포를 찾지 못했어요. 토큰이 Fluffy-Time 레포에 접근할 수 있는지 확인해 주세요.':'아직 글을 불러올 수 없어요.';
   if(s===410) return '레포의 Issues 기능이 꺼져 있어요. GitHub 레포 Settings → General에서 Issues를 켜 주세요.';
   if(s===409||s===422) return '저장이 엇갈렸어요. 새로고침한 뒤 다시 해 주세요.';
   if(e instanceof TypeError) return '인터넷 연결을 확인해 주세요.';
@@ -2242,7 +2242,7 @@ function openFriends(){
   bd.onsubmit=async e=>{ e.preventDefault(); const old=clone(SITE.friends); SITE.friends=W; const ok=await busy(()=>saveSite('🐾 사육사 친구들 수정'),'저장했어요 ✨'); if(!ok){ SITE.friends=old; return; } close(); route(); };
 }
 
-/* ═══ 손님 방명록 · 문자 : 승인 요청 (fluffy-mailbox 레포 · 손님 전용 토큰) ═══
+/* ═══ 손님 방명록 · 문자 : 승인 요청 (Fluffy-Letter 레포 · 손님 전용 토큰) ═══
    손님 글은 호스트 공개키로 암호화돼서 우편함 레포 이슈로 들어가요. 호스트가 승인하면 그때 사이트에 게시돼요.
    손님 화면에서는 보낸 글이 바로 올라간 것처럼 보여요 (그 브라우저에만 저장). */
 const OBF='bear-care-club';
@@ -3002,7 +3002,7 @@ function openSetup(prefill){
     <div class="note">처음 한 번만 하는 호스트 설정이에요. 여기 넣은 값은 이 브라우저에서 <b>호스트 키로 암호화</b>된 뒤 레포의 site.json에 저장돼요. 원문은 어디에도 남지 않아요.</div>
     <label class="fl">호스트 키<input class="in" type="password" name="hk" autocomplete="new-password"><small>다음부터 첫 화면 비밀번호 칸에 이 키를 넣으면 HOST로 들어와요. 잊으면 되찾을 수 없어요.</small></label>
     <label class="fl">호스트 키 확인<input class="in" type="password" name="hk2" autocomplete="new-password"></label>
-    <label class="fl">GitHub 토큰<input class="in" type="password" name="tok" autocomplete="off" spellcheck="false"><small>fluffy-time 레포 하나만 고르고, Contents와 Issues를 읽기·쓰기로 준 새 토큰을 넣어 주세요.</small></label>
+    <label class="fl">GitHub 토큰<input class="in" type="password" name="tok" autocomplete="off" spellcheck="false"><small>Fluffy-Time 레포 하나만 고르고, Contents와 Issues를 읽기·쓰기로 준 새 토큰을 넣어 주세요.</small></label>
     <div class="two"><label class="fl">비밀글 힌트<input class="in" name="hn"></label><label class="fl">비밀글 비밀번호<input class="in" type="password" name="pn" autocomplete="off"></label></div>
     <div class="two"><label class="fl">19금 힌트<input class="in" name="ha"></label><label class="fl">19금 비밀번호<input class="in" type="password" name="pa" autocomplete="off"></label></div>
     <div class="ferr"></div><div class="row-r"><button class="btn" type="submit">설정 완료</button></div>`;
@@ -3068,13 +3068,13 @@ function openSecurity(){
     <div class="two"><label class="fl">19금 힌트<input class="in" name="h_adult"></label><label class="fl">19금 새 비밀번호<input class="in" type="password" name="p_adult"></label></div>
     <div class="two"><label class="fl">N 갤러리 힌트<input class="in" name="h_gallery"></label><label class="fl">N 갤러리 새 비밀번호<input class="in" type="password" name="p_gallery"><small class="gst"></small></label></div>
     <div class="two"><label class="fl">배포 힌트<input class="in" name="h_dist"></label><label class="fl">배포 잠금 새 비밀번호<input class="in" type="password" name="p_dist"><small class="dst"></small></label></div>
-    <div class="note"><b>📮 방명록 우편함</b> · 손님이 방명록·문자를 보내는 곳이에요. <b>새 비공개 레포</b>(예: fluffy-mailbox)를 만들고, <b>그 레포 하나만</b> 고른 토큰(Issues: Read and write, 다른 권한 없음)을 넣어 주세요. 이 토큰은 손님 브라우저가 써야 해서 사이트에 들어가요. 그래서 꼭 우편함 레포 전용이어야 해요.<span class="mst"></span></div>
-    <div class="two"><label class="fl">우편함 레포 이름<input class="in" name="mrepo" spellcheck="false" placeholder="fluffy-mailbox"></label><label class="fl">우편함 전용 토큰<input class="in" type="password" name="mtok" spellcheck="false" autocomplete="off"></label></div>
+    <div class="note"><b>📮 방명록 우편함</b> · 손님이 방명록·문자를 보내는 곳이에요. <b>새 비공개 레포</b>(예: Fluffy-Letter)를 만들고, <b>그 레포 하나만</b> 고른 토큰(Issues: Read and write, 다른 권한 없음)을 넣어 주세요. 이 토큰은 손님 브라우저가 써야 해서 사이트에 들어가요. 그래서 꼭 우편함 레포 전용이어야 해요.<span class="mst"></span></div>
+    <div class="two"><label class="fl">우편함 레포 이름<input class="in" name="mrepo" spellcheck="false" placeholder="Fluffy-Letter"></label><label class="fl">우편함 전용 토큰<input class="in" type="password" name="mtok" spellcheck="false" autocomplete="off"></label></div>
     <div class="ferr"></div><div class="row-r"><button type="button" class="btn sub" name="cancel">취소</button><button class="btn" type="submit">저장</button></div>`;
   const E=f.elements; E.h_normal.value=SITE.locks.normal.hint; E.h_adult.value=SITE.locks.adult.hint; E.h_gallery.value=SITE.locks.gallery.hint; E.h_dist.value=SITE.locks.dist.hint;
   f.querySelector('.dst').textContent=SECRETS.pw.dist?'설정돼 있어요. 바꿀 때만 넣어 주세요.':'⚠ 아직 없어요. 잠금 배포를 쓰려면 정해 주세요.';
   f.querySelector('.gst').textContent=SECRETS.pw.gallery?'설정돼 있어요. 바꿀 때만 넣어 주세요.':'⚠ 아직 없어요. N 갤러리를 쓰려면 정해 주세요.';
-  E.mrepo.value=(SITE.mail&&SITE.mail.repo)||'fluffy-mailbox'; f.querySelector('.mst').textContent=mailOn()?' (지금 열려 있어요 ✓ · 토큰을 바꿀 때만 넣어 주세요)':' (아직 닫혀 있어요)';
+  E.mrepo.value=(SITE.mail&&SITE.mail.repo)||'Fluffy-Letter'; f.querySelector('.mst').textContent=mailOn()?' (지금 열려 있어요 ✓ · 토큰을 바꿀 때만 넣어 주세요)':' (아직 닫혀 있어요)';
   const todo=setupTodo(), slot=f.querySelector('.todo-slot');
   if(todo.length){
     const box=h('div','todo-box'), ul=h('ul'); box.append(h('b','todo-h','❗ 입력! 아직 안 넣은 것 '+todo.length+'개'),ul);
@@ -3085,12 +3085,12 @@ function openSecurity(){
     slot.append(box);
     if(todo.some(t=>t.k==='mail')){
       const w=h('div','warn-box'); w.innerHTML=`<b>⚠ 주의 ! 방명록 우편함 만드는 순서</b>
-        <ol><li>GitHub → <b>New repository</b> → 이름 <code>fluffy-mailbox</code> → <b>Private</b> 선택 → 만들기</li>
+        <ol><li>GitHub → <b>New repository</b> → 이름 <code>Fluffy-Letter</code> → <b>Private</b> 선택 → 만들기</li>
         <li>GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → Generate new token</li>
-        <li>Repository access : <b>Only select repositories</b> → <code>fluffy-mailbox</code> <b>하나만</b></li>
+        <li>Repository access : <b>Only select repositories</b> → <code>Fluffy-Letter</code> <b>하나만</b></li>
         <li>Permissions : <b>Issues → Read and write</b> 만 (다른 권한은 건드리지 않기)</li>
         <li>만든 토큰을 아래 <b>우편함 전용 토큰</b> 칸에 붙여 넣고 저장</li></ol>
-        <small>주의 ! fluffy-time에 쓸 수 있는 토큰(호스트 토큰)을 넣으면 안 돼요. 넣으면 사이트가 거부해요. 이 토큰은 손님 브라우저가 쓰려고 사이트에 들어가요.</small>`;
+        <small>주의 ! Fluffy-Time에 쓸 수 있는 토큰(호스트 토큰)을 넣으면 안 돼요. 넣으면 사이트가 거부해요. 이 토큰은 손님 브라우저가 쓰려고 사이트에 들어가요.</small>`;
       E.mtok.closest('.two').before(w);
     }
   }
@@ -3150,13 +3150,12 @@ function openSecurity(){
         L.check=await seal(nKey,{ok:1}); next.pw.dist=dp;
       }
       // 방명록 우편함
-      const mt=E.mtok.value.trim(), mrepo=E.mrepo.value.trim().replace(/^.*\//,'');
+      const mt=E.mtok.value.replace(/\s+/g,''), mrepo=E.mrepo.value.trim().replace(/\/+$/,'').replace(/^.*\//,'').replace(/\s+/g,'-');
       if(mt){
         if(!/^[\w.-]{1,100}$/.test(mrepo)) throw {msg:'우편함 레포 이름을 확인해 주세요.'};
-        if(mrepo===REPO) throw {msg:'우편함은 fluffy-time 말고 따로 만든 레포여야 해요.'};
-        let main; try{ main=await ghm('',{repo:REPO},mt); }catch(e){ main=null; }
-        if(main&&main.permissions&&(main.permissions.push||main.permissions.admin)) throw {msg:'이 토큰은 fluffy-time 레포에도 쓸 수 있어서 위험해요. 우편함 레포 하나만 고른 토큰을 넣어 주세요.'};
-        try{ await ghm('/issues?per_page=1',{repo:mrepo},mt); }catch(e){ throw {msg:e.status===404?'우편함 레포를 찾지 못했어요. 레포 이름과 토큰의 레포 선택을 확인해 주세요.':'우편함 토큰을 확인해 주세요 ('+e.status+').'}; }
+        if(mrepo.toLowerCase()===REPO.toLowerCase()) throw {msg:'우편함은 Fluffy-Time 말고 따로 만든 레포여야 해요.'};
+        if(mt===TOKEN||mt===next.token) throw {msg:'호스트 토큰이랑 같은 토큰이에요. 우편함 레포 하나만 고른 토큰을 따로 만들어 넣어 주세요.'};
+        try{ await ghm('/issues?per_page=1',{repo:mrepo},mt); }catch(e){ throw {msg:e.status===404?`우편함 레포 "${mrepo}"를 찾지 못했어요. 레포 이름이 맞는지, 토큰을 만들 때 이 레포를 골랐는지 확인해 주세요.`:e.status===401?'우편함 토큰이 틀렸거나 만료됐어요.':e.status===403?'우편함 토큰에 Issues 읽기/쓰기 권한이 없어요.':'우편함 토큰을 확인해 주세요 ('+e.status+').'}; }
         let pub=SITE.mail&&SITE.mail.pub;
         if(!next.mailKey||!pub){ const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
           pub=await crypto.subtle.exportKey('jwk',kp.publicKey); next.mailKey=await crypto.subtle.exportKey('jwk',kp.privateKey); }
