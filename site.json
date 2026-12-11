@@ -145,7 +145,29 @@
     ],
     "ng": []
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "id": "mxin659y7rpy",
+      "sec": "cms",
+      "title": "백야",
+      "credit": "지인",
+      "link": "",
+      "pair": "단바냐",
+      "note": "페어 시",
+      "view": "slide",
+      "date": "2026-12-11T07:05:36.310Z",
+      "imgs": [
+        {
+          "src": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxin619vnxnzp.webp",
+          "mime": "image/webp",
+          "w": 1668,
+          "h": 2388
+        }
+      ],
+      "cover": 0,
+      "thumb": "https://raw.githubusercontent.com/Bear-Care-Club/Fluffy-Time/main/uploads/2026-12/mxin63nntvoej.webp"
+    }
+  ],
   "dist": [],
   "event": "<p>곰이 다람쥐를 덜 쓰담아 줬어요</p><p>다람쥐는 <span style=\"background-color: rgb(214, 236, 255);\">삐졌어요</span>&nbsp;</p>",
   "mail": {
