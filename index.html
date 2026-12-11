@@ -1005,6 +1005,7 @@
 const OWNER='Bear-Care-Club', REPO='Fluffy-Time', BRANCH='main', SITE_FILE='site.json';
 const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
 const HOST_ITER=600000, LOCK_ITER=300000;
+const BGM_SEED=["lVGgXJEOIhc", "IumkaslMhrw", "sEEte70WRew", "ArUSrQw3_oo", "lZ61jxPaJEg", "R7tYYNYDN7U", "F9JhUiEKtz8", "XShaIZs7J7M", "GpuUbLjSoJE", "3q22SInyiX8", "_kDLta6wvcY", "Yp_vF0k1arc", "QMZx5nBUTXM", "F_9pZv0wn9Q", "rWbOrlbhens", "mbN9nD7aeU4", "5zAEiu3SaO4", "tzQv6TgwuFQ", "CMFRR5n_yyc", "z2Flmnd3Lkw", "IydHPao0OIg", "-CPUNnq804k", "UbQgXeY_zi4", "RVPdKE-EsNA", "ufjJ_YfNyLk", "K19M4o6vRL8", "_zb1OzlCYto", "VvZvcLDgN2s", "8kzI_4qmrCI", "Dv0DICanwYs"];
 const DEFAULT_SITE={v:1,title:'Bear Care Club',subtitle:'cozy fluffy Lov3',theme:'sky',
   nick:'곰',status:'폭신폭신 오늘도 좋은 하루 🐻',
   pairs:[
@@ -1594,6 +1595,8 @@ function mergeSite(o){
   const s=Object.assign(clone(DEFAULT_SITE),o||{});
   s.locks={}; for(const k in DEFAULT_SITE.locks) s.locks[k]=Object.assign(clone(DEFAULT_SITE.locks[k]),(o&&o.locks&&o.locks[k])||{});
   if(!Array.isArray(s.bgm)) s.bgm=[];
+  /* 처음 한 번 : 원래 쓰던 BGM 30곡을 지금 목록 뒤에 이어 붙여요 (겹치는 곡은 빼고 · 호스트가 저장하면 site.json 에 남고, 그 뒤로는 다시 안 붙여요) */
+  if(!s.bgmSeeded){ const have=new Set(s.bgm.map(t=>t&&t.id)); BGM_SEED.forEach(id=>{ if(!have.has(id)) s.bgm.push({id,title:'',artist:''}); }); s.bgmSeeded=true; }
   const old=o&&!Array.isArray(o.pairs)&&o.pair?{desc:o.pair}:null;
   s.pairs=DEFAULT_SITE.pairs.map((d,i)=>{ const src=(Array.isArray(o&&o.pairs)&&o.pairs[i])||(i===0&&old)||{}, x=clone(d);
     if(src.name) x.name=src.name; if(src.emo) x.emo=src.emo; if(/^#[0-9a-f]{6}$/i.test(src.heart||'')) x.heart=src.heart;
@@ -1616,7 +1619,7 @@ function mergeSite(o){
 }
 async function loadSite(){
   try{ const j=await gh(`/contents/${SITE_FILE}?ref=${BRANCH}`); SITE=mergeSite(JSON.parse(b64utf8(j.content))); return; }
-  catch(e){ if(e.status===404) return; }
+  catch(e){ if(e.status===404){ SITE=mergeSite(SITE); return; } }
   try{ const r=await fetch(SITE_FILE+'?t='+Date.now(),{cache:'no-store'}); if(r.ok) SITE=mergeSite(await r.json()); }catch(e){}
 }
 async function saveSite(msg){
