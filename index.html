@@ -684,6 +684,12 @@
   .mp3 svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(47,88,216,.22))}
   .playing .mp3{animation:mbob 2.2s ease-in-out infinite}
   .cb.rep{width:28px;height:28px}
+  .pa-clear{display:block;width:100%;margin-top:6px;height:28px}
+  .mvb{flex:none;width:22px;height:22px;padding:0;border:1px solid #b9cdee;border-radius:6px;background:#fff;color:#2a45b0;font-size:12px;line-height:1;cursor:pointer}
+  .mvb:disabled{opacity:.3;cursor:default}
+  #plList li.dragable{cursor:grab}
+  #plList li.dragging{opacity:.4}
+  #plList li.over{box-shadow:inset 0 2px 0 #2f6fe0}
   .vol{display:flex;align-items:center;gap:8px;margin:8px 4px 0;font-size:12px;color:#2a45b0}
   .vol input{flex:1;min-width:0;height:22px;accent-color:#ffbf1f;cursor:pointer}
   .vol b{min-width:18px;text-align:right;font-size:12.5px}
@@ -986,6 +992,7 @@
           <small class="pa-fname">파일로 넣은 곡은 광고가 없어요 (20MB까지)</small>
           <div class="two"><input class="in" name="title" type="text" placeholder="곡 제목 (자동)" aria-label="곡 제목"><input class="in" name="artist" type="text" placeholder="아티스트 (자동)" aria-label="아티스트"></div>
           <button class="btn" type="submit">곡 추가</button>
+          <button class="mini warn pa-clear" type="button">🗑 모두 지우기</button>
         </form>
       </div>
     </div>
@@ -1015,7 +1022,7 @@ const DEFAULT_SITE={v:1,title:'Bear Care Club',subtitle:'cozy fluffy Lov3',theme
   cats:[{name:'단바냐',subs:['서사','일상','세례부','OOC']},{name:'미카엘',subs:['서사','동거','OOC']},{name:'랑샤오',subs:['서사','구룡성채','탈출','대학생','OOC']},{name:'CDD',subs:[]},{name:'그외',subs:[]}],
   aboutBlocks:[],cards:{trait:[],ng:[]},gallery:[],dist:[],event:'',mail:null,beauty:[],beautyLink:'',friends:{banners:[],people:[]},
   intro:'',about:'',pair:'',letterLink:'',bgmAutoplay:true,bgm:[],
-  locks:{normal:{name:'비밀글',hint:'000night',salt:'',iter:LOCK_ITER},adult:{name:'19금',hint:'아기곰!',salt:'',iter:LOCK_ITER},gallery:{name:'N 갤러리',hint:'백야를 보기 좋은 날',salt:'',iter:LOCK_ITER,check:null},dist:{name:'배포',hint:'',salt:'',iter:LOCK_ITER,check:null}},
+  locks:{normal:{name:'비밀글',hint:'000night',salt:'',iter:LOCK_ITER},adult:{name:'19금',hint:'아기곰!',salt:'',iter:LOCK_ITER},gallery:{name:'N 갤러리',hint:'백야를 보기 좋은 날',salt:'',iter:LOCK_ITER,check:null},dist:{name:'배포',hint:'',salt:'',iter:LOCK_ITER,check:null},del:{name:'삭제 키',hint:'',salt:'',iter:LOCK_ITER,check:null}},
   host:null};
 const THEMES={sky:['하늘','#c2e1ff','#fff5c0'],peach:['복숭아','#ffd9e6','#fff3c4'],lilac:['라일락','#dcd2ff','#e3eeff'],mint:['민트','#c8f0e2','#fff7c8']};
 const ANIMALS=['곰','다람쥐','토끼','고양이','강아지','수달','펭귄','햄스터','여우','부엉이','너구리','코알라','판다','오리','고슴도치','알파카','사슴','물개'];
@@ -1762,6 +1769,7 @@ function setupTodo(){
   const t=[];
   if(!(SECRETS.pw.gallery&&SITE.locks.gallery.check)) t.push({k:'gallery',label:'🖼 N 갤러리 비밀번호',field:'p_gallery'});
   if(!(SECRETS.pw.dist&&SITE.locks.dist.check)) t.push({k:'dist',label:'📦 배포 잠금 비밀번호',field:'p_dist'});
+  if(!SITE.locks.del.check) t.push({k:'del',label:'🗑 삭제 키',field:'p_del'});
   if(!(mailOn()&&SECRETS.mailKey)) t.push({k:'mail',label:'📮 방명록 우편함',field:'mtok'});
   return t;
 }
@@ -2608,7 +2616,7 @@ function openViewer(g,start){
   const onKey=e=>{ if(mode!=='slide'||!stage._show) return; if(e.key==='ArrowRight'){ stop(); stage._show(idx+1); } if(e.key==='ArrowLeft'){ stop(); stage._show(idx-1); } };
   document.addEventListener('keydown',onKey);
   eb.onclick=()=>{ close(); openGalleryPost(g); };
-  db.onclick=async()=>{ if(!confirm('이 글을 갤러리에서 지울까요?')) return; const old=clone(SITE.gallery); SITE.gallery=SITE.gallery.filter(x=>x.id!==g.id);
+  db.onclick=async()=>{ if(!(await askDelKey('이 갤러리 글'))) return; const old=clone(SITE.gallery); SITE.gallery=SITE.gallery.filter(x=>x.id!==g.id);
     const ok=await busy(async()=>{ await saveSite('🖼 갤러리 정리'); for(const im of g.imgs) if(im.enc) await removeFile(im.enc); },'지웠어요');
     if(!ok){ SITE.gallery=old; return; } close(); route(); };
   const close=modal(g.title||'갤러리',bd,{wide:true,onClose:()=>{ stop(); document.removeEventListener('keydown',onKey); }});
@@ -2671,8 +2679,8 @@ function openGalleryPost(edit){
     if(!ok){ SITE.gallery=old; sb.disabled=false; formErr(f,''); return; } if(!edit){ GSEC_CUR=s2; GPAGE[s2]=1; } close(); route(); };
 }
 function galleryMini(){
-  const p=h('div','panel'), more=h('a','more','MORE'); more.href='#gallery'; p.append(secHead('🖼 갤러리','y',more));
-  const list=SITE.gallery.slice(0,6); if(!list.length){ p.append(h('p','empty','아직 그림이 없어요.')); return p; }
+  const p=h('div','panel'), more=h('a','more','MORE'); more.href='#gallery'; more.onclick=()=>{ GSEC_CUR='cms'; }; p.append(secHead('🖼 갤러리','y',more));
+  const list=SITE.gallery.filter(x=>x.sec==='cms').slice(0,6); if(!list.length){ p.append(h('p','empty','아직 그림이 없어요.')); return p; }
   const g=h('div','g-mini'); list.forEach(it=>g.append(gCard(it,x=>{ GSEC_CUR=x.sec; openViewer(x); }))); p.append(g); return p;
 }
 
@@ -2812,7 +2820,7 @@ function openDistEdit(edit){
     if(!ok){ SITE.dist=old; sb.disabled=false; formErr(f,''); return; } close(); if(location.hash!=='#dist/'+id) location.hash='#dist/'+id; else route(); };
 }
 async function distDelete(d){
-  if(!confirm('이 배포 자료를 지울까요? 첨부파일도 같이 지워져요.')) return;
+  if(!(await askDelKey('이 배포 자료와 첨부파일'))) return;
   let files=d.files||[]; if(d.locked){ try{ files=(await distOpen(d)).files||[]; }catch(e){ files=[]; } }
   const old=clone(SITE.dist); SITE.dist=SITE.dist.filter(x=>x.id!==d.id);
   const ok=await busy(async()=>{ await saveSite('📦 배포 정리'); for(const f of files) await removeFile(f.path); },'지웠어요');
@@ -2983,7 +2991,25 @@ async function openEditor(type,p){
     if(location.hash!==to) location.hash=to; else route();
   };
 }
+/* ═══ 삭제 키 : log · 갤러리 · 배포를 지울 때 한 번 더 확인 ═══ */
+async function delKeyOk(k){ const L=SITE.locks.del; if(!L||!L.salt||!L.check) return false; try{ const o=await unseal(await deriveKey(k,L.salt,L.iter||LOCK_ITER),L.check); return !!(o&&o.ok); }catch(e){ return false; } }
+function askDelKey(what){
+  return new Promise(res=>{
+    const L=SITE.locks.del;
+    if(!L||!L.check){ toast('삭제 키가 아직 없어요. 메뉴의 보안에서 먼저 정해 주세요.',4200,true); res(false); return; }
+    const f=h('form','mbd'); let done=false;
+    f.innerHTML=`<p class="txt">${esc(what)}을(를) 지우려면 삭제 키를 넣어 주세요. 지운 건 되돌릴 수 없어요.</p>
+      <label class="fl">삭제 키<input class="in" type="password" name="k" autocomplete="off" spellcheck="false"></label>
+      <div class="ferr"></div><div class="row-r"><button type="button" class="btn sub" name="cancel">취소</button><button class="btn warn" type="submit">🗑 지우기</button></div>`;
+    const close=modal('🗑 삭제 확인',f,{onClose:()=>{ if(!done) res(false); }}); const E=f.elements;
+    E.cancel.onclick=close; setTimeout(()=>E.k.focus(),60);
+    f.onsubmit=async e=>{ e.preventDefault(); const sb=f.querySelector('[type=submit]'); sb.disabled=true;
+      if(await delKeyOk(E.k.value)){ done=true; close(); res(true); }
+      else { sb.disabled=false; formErr(f,'삭제 키가 달라요.'); E.k.select(); } };
+  });
+}
 function confirmDel(p){
+  if(p.type==='log'){ askDelKey('이 log 글').then(ok=>{ if(!ok) return; busy(()=>deletePost(p),'지웠어요').then(r=>{ if(r){ if(CUR.page==='log'&&CUR.arg) location.hash='#log'; else route(); } }); }); return; }
   const bd=h('div','mbd'); bd.append(h('p','txt','이 글을 지울까요? 사이트에서 사라지고, GitHub 이슈는 닫힌 상태로 남아요.'));
   const row=h('div','row-r'), c=h('button','btn sub','취소'), d=h('button','btn warn','지우기'); c.type=d.type='button'; row.append(c,d); bd.append(row);
   const close=modal('글 지우기',bd); c.onclick=close;
@@ -3092,10 +3118,12 @@ function openSecurity(){
     <div class="two"><label class="fl">19금 힌트<input class="in" name="h_adult"></label><label class="fl">19금 새 비밀번호<input class="in" type="password" name="p_adult"></label></div>
     <div class="two"><label class="fl">N 갤러리 힌트<input class="in" name="h_gallery"></label><label class="fl">N 갤러리 새 비밀번호<input class="in" type="password" name="p_gallery"><small class="gst"></small></label></div>
     <div class="two"><label class="fl">배포 힌트<input class="in" name="h_dist"></label><label class="fl">배포 잠금 새 비밀번호<input class="in" type="password" name="p_dist"><small class="dst"></small></label></div>
+    <label class="fl">🗑 삭제 키 (log · 갤러리 · 배포를 지울 때)<input class="in" type="password" name="p_del" autocomplete="off"><small class="delst"></small></label>
     <div class="note"><b>📮 방명록 우편함</b> · 손님이 방명록·문자를 보내는 곳이에요. <b>새 비공개 레포</b>(예: Fluffy-Letter)를 만들고, <b>그 레포 하나만</b> 고른 토큰(Issues: Read and write, 다른 권한 없음)을 넣어 주세요. 이 토큰은 손님 브라우저가 써야 해서 사이트에 들어가요. 그래서 꼭 우편함 레포 전용이어야 해요.<span class="mst"></span></div>
     <div class="two"><label class="fl">우편함 레포 이름<input class="in" name="mrepo" spellcheck="false" placeholder="Fluffy-Letter"></label><label class="fl">우편함 전용 토큰<input class="in" type="password" name="mtok" spellcheck="false" autocomplete="off"></label></div>
     <div class="ferr"></div><div class="row-r"><button type="button" class="btn sub" name="cancel">취소</button><button class="btn" type="submit">저장</button></div>`;
   const E=f.elements; E.h_normal.value=SITE.locks.normal.hint; E.h_adult.value=SITE.locks.adult.hint; E.h_gallery.value=SITE.locks.gallery.hint; E.h_dist.value=SITE.locks.dist.hint;
+  f.querySelector('.delst').textContent=SITE.locks.del.check?'설정돼 있어요. 바꿀 때만 넣어 주세요.':'⚠ 아직 없어요. 지우기 기능을 쓰려면 정해 주세요.';
   f.querySelector('.dst').textContent=SECRETS.pw.dist?'설정돼 있어요. 바꿀 때만 넣어 주세요.':'⚠ 아직 없어요. 잠금 배포를 쓰려면 정해 주세요.';
   f.querySelector('.gst').textContent=SECRETS.pw.gallery?'설정돼 있어요. 바꿀 때만 넣어 주세요.':'⚠ 아직 없어요. N 갤러리를 쓰려면 정해 주세요.';
   E.mrepo.value=(SITE.mail&&SITE.mail.repo)||'Fluffy-Letter'; f.querySelector('.mst').textContent=mailOn()?' (지금 열려 있어요 ✓ · 토큰을 바꿀 때만 넣어 주세요)':' (아직 닫혀 있어요)';
@@ -3173,6 +3201,8 @@ function openSecurity(){
           d.sealed=await seal(nKey,o); delete DOPEN[d.id]; }
         L.check=await seal(nKey,{ok:1}); next.pw.dist=dp;
       }
+      // 삭제 키
+      if(E.p_del.value){ const L=SITE.locks.del; L.salt=b64(rnd(16)); L.iter=LOCK_ITER; L.check=await seal(await deriveKey(E.p_del.value,L.salt,L.iter),{ok:1}); }
       // 방명록 우편함
       const mt=E.mtok.value.replace(/\s+/g,''), mrepo=E.mrepo.value.trim().replace(/\/+$/,'').replace(/^.*\//,'').replace(/\s+/g,'-');
       if(mt){
@@ -3344,10 +3374,36 @@ const BGM=(function(){
     tracks.forEach((t,i)=>{
       const li=h('li',i===cur?'on':''), no=h('span','no',i===cur?'♪':String(i+1)), b=h('button','tt',label(t));
       b.type='button'; b.title=label(t); b.onclick=()=>play(i); li.append(no,b);
-      if(isHost()){ const x=h('button','rm','×'); x.type='button'; x.setAttribute('aria-label','목록에서 삭제'); x.onclick=()=>remove(t); li.append(x); }
+      if(isHost()){
+        const mv=(d,lab,ch)=>{ const b2=h('button','mvb',ch); b2.type='button'; b2.setAttribute('aria-label',lab); b2.disabled=(d<0&&i===0)||(d>0&&i===tracks.length-1); b2.onclick=()=>reorder(i,i+d); li.append(b2); };
+        mv(-1,'위로','↑'); mv(1,'아래로','↓');
+        const x=h('button','rm','×'); x.type='button'; x.setAttribute('aria-label','목록에서 삭제'); x.onclick=()=>remove(t); li.append(x);
+        li.draggable=true; li.classList.add('dragable');
+        li.addEventListener('dragstart',e=>{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',String(i)); li.classList.add('dragging'); });
+        li.addEventListener('dragend',()=>li.classList.remove('dragging'));
+        li.addEventListener('dragover',e=>{ e.preventDefault(); li.classList.add('over'); });
+        li.addEventListener('dragleave',()=>li.classList.remove('over'));
+        li.addEventListener('drop',e=>{ e.preventDefault(); li.classList.remove('over'); const from=+e.dataTransfer.getData('text/plain'); if(from!==i) reorder(from,i); });
+      }
       list.append(li);
     });
   }
+  async function reorder(from,to){
+    if(to<0||to>=tracks.length||from===to) return;
+    const curKey=cur>=0&&tracks[cur]?keyOf(tracks[cur]):null, old=clone(SITE.bgm);
+    const [m]=SITE.bgm.splice(from,1); SITE.bgm.splice(to,0,m);
+    sync(false); render();
+    const ok=await busy(()=>saveSite('🎵 BGM 순서 바꿈'),'순서를 바꿨어요');
+    if(!ok){ SITE.bgm=old; sync(false); }
+    if(curKey){ const k=tracks.findIndex(t=>keyOf(t)===curKey); if(k>=0){ cur=k; render(); } }
+  }
+  async function clearAll(){
+    if(!SITE.bgm.length||!confirm(`BGM ${SITE.bgm.length}곡을 모두 지울까요?`)) return;
+    const old=clone(SITE.bgm); SITE.bgm=[]; SITE.bgmSeeded=true;
+    const ok=await busy(()=>saveSite('🎵 BGM 모두 지움'),'목록을 비웠어요');
+    if(!ok){ SITE.bgm=old; return; } sync(false);
+  }
+  $('.pa-clear').addEventListener('click',clearAll);
   async function remove(t){
     const old=clone(SITE.bgm); SITE.bgm=SITE.bgm.filter(x=>keyOf(x)!==keyOf(t));
     const ok=await busy(()=>saveSite('🎵 BGM 삭제: '+label(t)),'곡을 뺐어요');
