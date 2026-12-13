@@ -322,6 +322,11 @@
   "bgmAutoplay": true,
   "bgm": [
     {
+      "id": "ftDNJhhJ22k",
+      "title": "Depends",
+      "artist": "XG"
+    },
+    {
       "id": "lVGgXJEOIhc",
       "title": "",
       "artist": ""
@@ -440,11 +445,6 @@
       "id": "RVPdKE-EsNA",
       "title": "",
       "artist": ""
-    },
-    {
-      "id": "ftDNJhhJ22k",
-      "title": "Depends",
-      "artist": "XG"
     },
     {
       "id": "ufjJ_YfNyLk",
