@@ -137,10 +137,10 @@
   "cards": {
     "trait": [
       {
-        "title": "Test",
-        "emo": "✨",
+        "title": "좋아하는 거",
+        "emo": "🐻",
         "color": "#7cc4ff",
-        "html": "<p>언젠가는 적겠죠?</p>"
+        "html": "<blockquote>최애 왼 최애 모에화&nbsp;</blockquote><p>사담 많이 해요 하고 지워요&nbsp;</p><p>아 진짜 뭐 적지...&nbsp;</p>"
       }
     ],
     "ng": []
