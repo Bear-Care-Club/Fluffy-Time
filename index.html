@@ -306,6 +306,40 @@
   .tl-d{display:inline-block;margin-bottom:3px;padding:1px 9px;border-radius:999px;background:var(--pa);color:#fff;font-size:12px}
   .tl-tt{display:block;color:var(--pd);font-size:15px}
   .tl-x{margin-top:3px;font-family:var(--read);font-size:14px;line-height:1.65;color:#33415f}
+  /* 연표 : 사건 옆 작은 표 */
+  .tl-card{display:grid;gap:8px}
+  .tl-card.has-tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .tl-tb{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--pp);border-radius:8px;overflow:hidden;background:#fff;font-family:var(--read);font-size:12.5px}
+  .tl-tb th{width:38%;padding:5px 8px;background:var(--pb);color:var(--pd);text-align:left;font-weight:700;vertical-align:top}
+  .tl-tb td{padding:5px 8px;line-height:1.5;overflow-wrap:anywhere}
+  .tl-tb tr+tr th,.tl-tb tr+tr td{border-top:1px solid var(--pp)}
+  /* 연표 : 가로 PPT형 */
+  .tl-ppt .tlp-wrap{overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+  .tl-ppt .tl-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);grid-template-rows:auto 34px auto;column-gap:14px;padding:0;min-width:min-content;position:relative}
+  .tl-ppt .tl-list::before{display:none}
+  .tl-ppt .tlp-line{grid-row:2;align-self:center;height:4px;border-radius:3px;background:var(--pa);list-style:none;transform-origin:left;transform:scaleX(0);transition:transform 1.1s ease}
+  .tl-ppt.shown .tlp-line{transform:scaleX(1)}
+  .tl-ppt .tl-i{padding:0;display:contents}
+  .tl-ppt .tl-i::before{display:none}
+  .tl-ppt .tl-card{position:relative;padding:10px 12px;border-radius:12px;background:#fff;border:2px solid var(--pp);box-shadow:0 3px 0 color-mix(in srgb,var(--pa) 18%,transparent);
+    opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i)*140ms + .2s)}
+  .tl-ppt.shown .tl-card{opacity:1;transform:none}
+  .tl-ppt .tl-i.up .tl-card{grid-row:1;align-self:end}
+  .tl-ppt .tl-i.dn .tl-card{grid-row:3;align-self:start}
+  .tl-ppt .tl-card::after{content:'';position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--pa);box-shadow:0 0 0 3px #fff}
+  .tl-ppt .tl-i.up .tl-card::after{bottom:-26px} .tl-ppt .tl-i.dn .tl-card::after{top:-26px}
+  .tl-ppt .tl-card.has-tb{grid-template-columns:minmax(0,1fr)}
+  /* 페어 : 세계관 탭 */
+  .pv-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+  .pv-tab,.pv-side{height:32px;padding:0 14px;border-radius:999px;border:2px solid var(--pp);background:#fff;color:var(--pd);font-weight:700;font-size:13px;cursor:pointer}
+  .pv-tab.on{background:var(--pa);border-color:var(--pa);color:#fff}
+  .pv-side{border-style:dashed} .pv-side.on{background:var(--pb);border-style:solid}
+  .pv-host{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  body:not(.host) .pv-host{display:none}
+  .pv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .pv-col{min-width:0;padding:10px;border-radius:12px;border:2px dashed var(--pp);background:color-mix(in srgb,var(--pb) 50%,#fff)}
+  .pv-colh{margin-bottom:10px;color:var(--pd)} .pv-colh select{height:32px}
+  .pv-col .blk.half{grid-column:1/-1}
   /* 프로필 표 */
   .pf-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
   .pf-top .face{width:48px;height:52px;border-radius:50%;border:3px solid var(--pa)}
@@ -831,6 +865,10 @@
     .chip{font-size:13px;padding:4px 9px;letter-spacing:0}
     .cols,.two,.blk-grid,.ch-row,.pc-band{grid-template-columns:minmax(0,1fr)!important}
     .blk.half{grid-column:1/-1}
+    .pv-cols{grid-template-columns:minmax(0,1fr)}
+    .pv-host{margin-left:0;width:100%}
+    .tl-card.has-tb{grid-template-columns:minmax(0,1fr)}
+    .tl-ppt .tl-list{grid-auto-columns:minmax(170px,72vw)}
     .btn{height:36px;padding:0 14px;font-size:13.5px}
     .mini{height:28px;font-size:12px}
     .rich{font-size:14.5px;line-height:1.75}
@@ -1630,6 +1668,8 @@ function mergeSite(o){
     if(src.name) x.name=src.name; if(src.emo) x.emo=src.emo; if(/^#[0-9a-f]{6}$/i.test(src.heart||'')) x.heart=src.heart;
     if(src.f&&src.f.name) x.f.name=src.f.name; if(src.m&&src.m.name) x.m.name=src.m.name;
     x.blocks=Array.isArray(src.blocks)?src.blocks:(src.desc?[{t:'text',html:src.desc,w:'full'}]:[]);
+    x.mainName=String(src.mainName||'본편').slice(0,20);
+    x.aus=Array.isArray(src.aus)?src.aus.filter(a=>a&&a.name).map(a=>({name:String(a.name).slice(0,20),blocks:Array.isArray(a.blocks)?a.blocks:[]})):[];
     return x; });
   if(Array.isArray(o&&o.cats)&&o.cats.length) s.cats=o.cats.filter(c=>c&&c.name).map(c=>({name:String(c.name),subs:Array.isArray(c.subs)?c.subs.map(String):[]}));
   if(!Array.isArray(s.aboutBlocks)) s.aboutBlocks=[];
@@ -1900,11 +1940,54 @@ function renderPair(arg){
     const sc=scene([F,Mv]); sc.style.backgroundImage=CUSHIONS[pr.heart];
     const nm=h('div','pc-names'), hh=h('span','hrt'); hh.innerHTML=pairHeart(pr.heart); nm.append(h('span','pc-cn',pr.f.name),hh,h('span','pc-cn',pr.m.name));
     const intro=h('section','pc-intro'); intro.append(h('h3','pc-sec','페어 소개'));
-    intro.append(siteReady?blocksView({label:pr.name,empty:'아직 페어 소개가 없어요.',get:()=>SITE.pairs[i].blocks,set:v=>{ SITE.pairs[i].blocks=v; },
-      chars:[{id:'f',name:pr.f.name,P:F},{id:'m',name:pr.m.name,P:Mv}]}):h('p','empty','불러오는 중…'));
+    intro.append(siteReady?pairVersions(i,F,Mv):h('p','empty','불러오는 중…'));
     p.append(hd,sc,nm,intro); el.append(p);
   });
   if(arg){ const t=$('#pair-'+arg); if(t) requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth',block:'start'})); }
+}
+/* ═══ 페어 소개 : 본편 / AU 세계관을 탭으로 따로 보기 · 나란히 보기 ═══ */
+const PVER={}, PSIDE={};
+const verList=i=>{ const pr=SITE.pairs[i]; return [{name:pr.mainName||'본편',main:true},...pr.aus.map((a,k)=>({name:a.name,k}))]; };
+const verGet=(i,v)=>v===0?SITE.pairs[i].blocks:SITE.pairs[i].aus[v-1].blocks;
+const verSet=(i,v,arr)=>{ if(v===0) SITE.pairs[i].blocks=arr; else SITE.pairs[i].aus[v-1].blocks=arr; };
+function pairVersions(i,F,Mv){
+  const pr=SITE.pairs[i], vers=verList(i), box=h('div','pv'); let v=Math.min(PVER[i]||0,vers.length-1);
+  const chars=[{id:'f',name:pr.f.name,P:F},{id:'m',name:pr.m.name,P:Mv}];
+  const view=k=>blocksView({label:pr.name+' · '+vers[k].name,empty:`아직 ${vers[k].name} 소개가 없어요.`,get:()=>verGet(i,k),set:arr=>verSet(i,k,arr),chars});
+  if(vers.length>1||isHost()){
+    const tabs=h('div','pv-tabs'); tabs.setAttribute('role','tablist');
+    vers.forEach((x,k)=>{ const b=h('button','pv-tab'+(k===v&&!PSIDE[i]?' on':'')); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',String(k===v));
+      b.append(document.createTextNode(x.main?'📖 '+x.name:'🌙 '+x.name)); b.onclick=()=>{ PVER[i]=k; PSIDE[i]=false; route(); }; tabs.append(b); });
+    if(vers.length>1){ const sb=h('button','pv-side'+(PSIDE[i]?' on':''),'↔ 나란히 보기'); sb.type='button'; sb.onclick=()=>{ PSIDE[i]=!PSIDE[i]; route(); }; tabs.append(sb); }
+    const ht=h('span','pv-host host-only');
+    const add=h('button','mini','＋ 세계관 추가'); add.type='button'; add.onclick=()=>openVerEdit(i,-1); ht.append(add);
+    const ren=h('button','mini','✎ 이름'); ren.type='button'; ren.onclick=()=>openVerEdit(i,v); ht.append(ren);
+    if(v>0){ const del=h('button','mini warn','🗑 이 세계관 지우기'); del.type='button'; del.onclick=async()=>{ if(!confirm(`「${vers[v].name}」 세계관과 그 안의 블록을 모두 지울까요?`)) return;
+      const old=clone(pr.aus); pr.aus.splice(v-1,1); PVER[i]=0; const ok=await busy(()=>saveSite(`🌙 ${pr.name} 세계관 지움`),'지웠어요'); if(!ok) pr.aus=old; route(); }; ht.append(del); }
+    tabs.append(ht); box.append(tabs);
+  }
+  if(PSIDE[i]&&vers.length>1){
+    const other=v===0?1:v, cols=h('div','pv-cols');
+    [0,other].forEach(k=>{ const c=h('div','pv-col'); const hd=h('div','pv-colh');
+      if(k!==0){ const sel=selectEl('pvpick',vers.slice(1).map((x,j)=>[String(j+1),'🌙 '+x.name]),String(k)); sel.onchange=()=>{ PVER[i]=+sel.value; route(); }; hd.append(sel); } else hd.append(h('b',null,'📖 '+vers[0].name));
+      c.append(hd,view(k)); cols.append(c); });
+    box.append(cols);
+  } else { box.append(view(v)); }
+  return box;
+}
+function openVerEdit(i,v){
+  const pr=SITE.pairs[i], isNew=v<0, f=h('form','mbd');
+  f.innerHTML=`<label class="fl">세계관 이름<input class="in" name="n" maxlength="20" placeholder="예) 학원 AU, 마피아 AU"></label>
+    ${isNew?'<label class="chk"><input type="checkbox" name="copy"> 지금 보고 있는 소개 블록을 복사해서 시작하기</label>':''}
+    <div class="ferr"></div><div class="row-r"><button type="button" class="btn sub" name="cancel">취소</button><button class="btn" type="submit">저장</button></div>`;
+  const E=f.elements; if(!isNew) E.n.value=v===0?pr.mainName:pr.aus[v-1].name;
+  const close=modal(isNew?'🌙 세계관 추가':'✎ 세계관 이름',f); E.cancel.onclick=close; setTimeout(()=>E.n.focus(),60);
+  f.onsubmit=async e=>{ e.preventDefault(); const n=E.n.value.trim(); if(!n) return formErr(f,'이름을 써 주세요.');
+    const oldA=clone(pr.aus), oldM=pr.mainName;
+    if(isNew){ pr.aus.push({name:n,blocks:E.copy.checked?clone(verGet(i,PVER[i]||0)):[]}); PVER[i]=pr.aus.length; PSIDE[i]=false; }
+    else if(v===0) pr.mainName=n; else pr.aus[v-1].name=n;
+    const ok=await busy(()=>saveSite(`🌙 ${pr.name} 세계관 ${isNew?'추가':'이름'} : ${n}`),'저장했어요 ✨');
+    if(!ok){ pr.aus=oldA; pr.mainName=oldM; return; } close(); route(); };
 }
 function openPairSet(i){
   const pr=SITE.pairs[i], f=h('form','mbd');
@@ -2023,11 +2106,20 @@ function blockBody(b,ctx){
   if(b.t==='text'){
     const t=h('div',`txt rich sz-${b.size||'m'} al-${b.align||'left'}`); t.innerHTML=sanitize(b.html||''); enhanceNotion(t); d.append(t);
   } else if(b.t==='timeline'){
-    const tl=h('div','tl'); if(b.title) tl.append(h('h3','bk-t',b.title));
-    const ol=h('ol','tl-list'); (b.items||[]).forEach((it,i)=>{ const li=h('li','tl-i'); li.style.setProperty('--i',i);
-      if(it.date) li.append(h('b','tl-d',it.date)); if(it.title) li.append(h('strong','tl-tt',it.title));
-      if(it.text){ const x=h('div','tl-x'); x.innerHTML=fmt(it.text); li.append(x); } ol.append(li); });
-    tl.append(ol); d.append(tl); tlObserve(tl);
+    const ppt=b.style==='ppt', tl=h('div','tl'+(ppt?' tl-ppt':'')); if(b.title) tl.append(h('h3','bk-t',b.title));
+    const miniTable=t=>{ const rows=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean); if(!rows.length) return null;
+      const tb=h('table','tl-tb'), bd=h('tbody'); rows.forEach(line=>{ const m=line.match(/^([^:：]{1,24})[:：]\s*(.*)$/), tr=h('tr');
+        if(m){ tr.append(h('th',null,m[1].trim())); const td=h('td'); td.innerHTML=fmt(m[2]); tr.append(td); } else { const td=h('td'); td.colSpan=2; td.innerHTML=fmt(line); tr.append(td); } bd.append(tr); });
+      tb.append(bd); return tb; };
+    const ol=h('ol','tl-list'); (b.items||[]).forEach((it,i)=>{ const li=h('li','tl-i'+(ppt?(i%2?' dn':' up'):'')); li.style.setProperty('--i',i);
+      const card=h('div','tl-card'), main=h('div','tl-main');
+      if(it.date) main.append(h('b','tl-d',it.date)); if(it.title) main.append(h('strong','tl-tt',it.title));
+      if(it.text){ const x=h('div','tl-x'); x.innerHTML=fmt(it.text); main.append(x); }
+      card.append(main); const tb=miniTable(it.table); if(tb){ card.classList.add('has-tb'); card.append(tb); }
+      if(ppt) card.style.gridColumn=String(i+1);
+      li.append(card); ol.append(li); });
+    if(ppt){ const ln=h('li','tlp-line'); ln.setAttribute('aria-hidden','true'); ln.style.gridColumn=`1 / ${Math.max(2,(b.items||[]).length+1)}`; ol.prepend(ln); const wrap=h('div','tlp-wrap'); wrap.append(ol); tl.append(wrap); } else tl.append(ol);
+    d.append(tl); tlObserve(tl);
   } else if(b.t==='profile'){
     const box=h('div','pf-box'), top=h('div','pf-top');
     if(b.who){ const w=whoOf(ctx,b.who); top.append(faceEl(w.P)); }
@@ -2109,9 +2201,10 @@ function openBlockEdit(ctx,i,type){
     parts.ed=richEditor(b.html||'','내용을 써 주세요'); f.append(parts.ed.el);
     const two=h('div','two'); two.append(fl('글자 크기',selectEl('size',SIZES,b.size||'m')),fl('정렬',selectEl('align',ALIGNS,b.align||'left'))); f.append(two);
   } else if(b.t==='timeline'){
-    const ti=h('input','in'); ti.name='title'; ti.value=b.title||''; ti.placeholder='예) 단바냐 연표'; f.append(fl('연표 제목 (선택)',ti));
-    parts.rows=rowsEditor((b.items||[]).map(x=>[x.date,x.title,x.text]),[{ph:'날짜·시기'},{ph:'사건'},{ph:'설명 (선택)',area:true,wide:true}],'+ 항목 추가');
-    const d=h('div','fl'); d.append(document.createTextNode('항목 (위에서 아래 순서로 보여요)'),parts.rows); f.append(d);
+    const ti=h('input','in'); ti.name='title'; ti.value=b.title||''; ti.placeholder='예) 단바냐 연표';
+    const two=h('div','two'); two.append(fl('연표 제목 (선택)',ti),fl('모양',selectEl('tstyle',[['line','세로 연표'],['ppt','가로 연표 (PPT형)']],b.style||'line'))); f.append(two);
+    parts.rows=rowsEditor((b.items||[]).map(x=>[x.date,x.title,x.text,x.table]),[{ph:'날짜·시기'},{ph:'사건'},{ph:'설명 (선택)',area:true,wide:true},{ph:'옆에 붙일 표 (선택) — 한 줄에 "항목: 내용"',area:true,wide:true}],'+ 항목 추가');
+    const d=h('div','fl'); d.append(document.createTextNode('항목 (순서대로 이어져요 · 표를 쓰면 그 사건 옆에 작은 표가 붙어요)'),parts.rows); f.append(d);
   } else if(b.t==='profile'){
     const ti=h('input','in'); ti.name='title'; ti.value=b.title||''; const two=h('div','two'); two.append(fl('표 제목 (선택)',ti),fl('얼굴',selectEl('who',charOpts,b.who||''))); f.append(two);
     parts.rows=rowsEditor(b.rows||[],[{ph:'항목'},{ph:'내용',area:true,wide:true}],'+ 줄 추가');
@@ -2142,7 +2235,7 @@ function openBlockEdit(ctx,i,type){
     e.preventDefault(); const E=f.elements, sb=f.querySelector('[type=submit]');
     const nb={t:b.t,w:E.w.value,bg:E.bg.value};
     if(b.t==='text'){ if(parts.ed.isEmpty()) return formErr(f,'내용을 써 주세요.'); nb.size=E.size.value; nb.align=E.align.value; }
-    if(b.t==='timeline'){ nb.title=E.title.value.trim(); nb.items=parts.rows.values().map(([date,title,text])=>({date,title,text})); if(!nb.items.length) return formErr(f,'항목을 하나 이상 써 주세요.'); }
+    if(b.t==='timeline'){ nb.title=E.title.value.trim(); nb.style=E.tstyle.value; nb.items=parts.rows.values().map(([date,title,text,table])=>({date,title,text,table})); if(!nb.items.length) return formErr(f,'항목을 하나 이상 써 주세요.'); }
     if(b.t==='profile'){ nb.title=E.title.value.trim(); nb.who=E.who.value; nb.rows=parts.rows.values(); if(!nb.rows.length) return formErr(f,'표 내용을 써 주세요.'); }
     if(b.t==='bubble'){ nb.side=E.side.value; nb.who=E.who.value; nb.name=E.name.value.trim(); nb.text=E.text.value.trim(); if(!nb.text) return formErr(f,'대사를 써 주세요.'); if(!nb.who&&!nb.name) return formErr(f,'말하는 사람 이름을 써 주세요.'); }
     if(b.t==='chat'){ nb.title=E.title.value.trim(); nb.src=E.src.value.trim(); nb.lines=E.lines.value.replace(/\r/g,'').trim(); if(!nb.lines) return formErr(f,'채팅 내용을 붙여 넣어 주세요.'); }
