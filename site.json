@@ -37,6 +37,21 @@
               ""
             ]
           ]
+        },
+        {
+          "t": "timeline",
+          "w": "full",
+          "bg": "none",
+          "title": "일상au",
+          "style": "ppt",
+          "items": [
+            {
+              "date": "",
+              "title": "ajtwldk",
+              "text": "asdf",
+              "table": "asdf"
+            }
+          ]
         }
       ],
       "mainName": "본편",
