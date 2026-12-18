@@ -18,81 +18,47 @@
       },
       "blocks": [
         {
+          "t": "timeline",
+          "w": "full",
+          "bg": "none",
+          "title": "단바냐",
+          "items": [
+            {
+              "date": "test",
+              "title": "이름",
+              "text": "멋진 일이 있었다"
+            },
+            {
+              "date": "test2",
+              "title": "이름",
+              "text": "그래서 사랑에 빠짐"
+            }
+          ]
+        },
+        {
           "t": "profile",
           "w": "full",
           "bg": "none",
-          "title": "유청단",
+          "title": "뭐 넣어요?",
           "who": "f",
           "rows": [
             [
               "이름",
-              "유청단"
+              "음...귀찮아"
             ],
             [
               "나이",
-              "현 25/과거 기준 22세"
+              ""
             ],
             [
               "키",
-              "172"
-            ],
-            [
-              "낙인",
-              "매혹(B+)"
+              ""
             ]
-          ]
-        },
-        {
-          "t": "timeline",
-          "w": "full",
-          "bg": "none",
-          "title": "일상au",
-          "style": "ppt",
-          "items": [
-            {
-              "date": "",
-              "title": "ajtwldk",
-              "text": "asdf",
-              "table": "asdf"
-            },
-            {
-              "date": "dsfa",
-              "title": "dfsa",
-              "text": "asdf",
-              "table": "\"test\""
-            }
           ]
         }
       ],
       "mainName": "본편",
-      "aus": [
-        {
-          "name": "세례부 AU",
-          "blocks": [
-            {
-              "t": "profile",
-              "w": "full",
-              "bg": "none",
-              "title": "유청단(세례)",
-              "who": "f",
-              "rows": [
-                [
-                  "이름",
-                  ""
-                ],
-                [
-                  "나이",
-                  ""
-                ],
-                [
-                  "키",
-                  ""
-                ]
-              ]
-            }
-          ]
-        }
-      ]
+      "aus": []
     },
     {
       "name": "미카엘",
@@ -172,34 +138,18 @@
       "who": "me",
       "name": "수",
       "text": "곰의 수호천사\n실은 곰만을 위한 주짓수 파이터"
-    },
-    {
-      "t": "bubble",
-      "w": "full",
-      "bg": "card",
-      "side": "r",
-      "who": "me",
-      "name": "수",
-      "text": "정말 이반을 많이 많이 사랑해요..."
     }
   ],
   "cards": {
     "trait": [
       {
-        "title": "좋아하는 거",
-        "emo": "🐻",
+        "title": "Test",
+        "emo": "✨",
         "color": "#7cc4ff",
-        "html": "<blockquote>최애 왼 최애 모에화&nbsp;</blockquote><p>사담 많이 해요 하고 지워요&nbsp;</p><p>아 진짜 뭐 적지...&nbsp;</p>"
+        "html": "<p>언젠가는 적겠죠?</p>"
       }
     ],
-    "ng": [
-      {
-        "title": "겹드림 금지",
-        "emo": "🚫",
-        "color": "#ff8fb1",
-        "html": "<p>겹드 관련 모든 것들 <span style=\"text-decoration-line: underline; color: rgb(224, 69, 43);\">일절 수용하기 힘듭니다</span></p><p><br></p><p>겪은 일을 간단히 요약하면&nbsp;</p><p>특정 겹드가 \"겹드림 페어설정 페소명 다 알고 있다\"고 메인트윗에 걸어놓으신 적 있습니다</p><p>당시의 상대 의도 알고싶지도 궁금하지도 않고요</p><p>개인적으로 해당건으로 계정 정리 하고 아직 회복이 덜 된 상태이기 때문에</p><p>겹드림 관련 일절 알고싶지도 궁금하지도 않습니다.</p>"
-      }
-    ]
+    "ng": []
   },
   "gallery": [
     {
@@ -297,7 +247,7 @@
     }
   ],
   "dist": [],
-  "event": "<p>곰이 다람쥐를 덜 쓰담아 줬어요</p><p>다람쥐는 <span style=\"background-color: rgb(214, 236, 255);\">삐졌어요</span>&nbsp;</p>",
+  "event": "<p>곰이 다람쥐의 솜뭉치 18단 펀치를 맞았어요</p><p>곰은 아무렇지도 않았어요</p><p>오히려 뽀뽀 폭탄을 날렸어요&nbsp;</p>",
   "mail": {
     "repo": "Fluffy-Letter",
     "t": "BQwVGlgBPgIEWTxdRCE6LyQ9YyJRGgloLxUiBxIdFQd3PBAiKh0SADYLGwQUFxgSUQUDWDQAOxgbClVCayAXHBVAFwY0Gw8SVyVOCApHUGUvOCZXLwRSCkQQDyQV",
@@ -355,11 +305,6 @@
   "letterLink": "",
   "bgmAutoplay": true,
   "bgm": [
-    {
-      "id": "ftDNJhhJ22k",
-      "title": "Depends",
-      "artist": "XG"
-    },
     {
       "id": "lVGgXJEOIhc",
       "title": "",
@@ -491,12 +436,12 @@
       "artist": ""
     },
     {
-      "id": "VvZvcLDgN2s",
+      "id": "_zb1OzlCYto",
       "title": "",
       "artist": ""
     },
     {
-      "id": "_zb1OzlCYto",
+      "id": "VvZvcLDgN2s",
       "title": "",
       "artist": ""
     },
