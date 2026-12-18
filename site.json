@@ -274,7 +274,7 @@
     }
   ],
   "dist": [],
-  "event": "<p>곰이 다람쥐의 솜뭉치 18단 펀치를 맞았어요</p><p>곰은 아무렇지도 않았어요</p><p>오히려 뽀뽀 폭탄을 날렸어요&nbsp;</p>",
+  "event": "<p>곰이 다람쥐의 솜뭉치 18단 펀치를 맞았어요</p><p>곰은<span style=\"background-color: rgb(214, 236, 255);\"> 아무렇지도 않았어요</span></p><p>오히려 뽀뽀 <span style=\"color: rgb(226, 100, 140);\">폭탄</span>을 날렸어요&nbsp;</p>",
   "mail": {
     "repo": "Fluffy-Letter",
     "t": "BQwVGlgBPgIEWTxdRCE6LyQ9YyJRGgloLxUiBxIdFQd3PBAiKh0SADYLGwQUFxgSUQUDWDQAOxgbClVCayAXHBVAFwY0Gw8SVyVOCApHUGUvOCZXLwRSCkQQDyQV",
